@@ -293,6 +293,8 @@ export const ko: Messages = {
   underlay: '밑그림 구조',
   wildcard: '와일드카드',
   allocation: '배정',
+  signatureAllocation: '시그니처 배분',
+  lastCstSigner: '마지막 CST 서명자',
   theCollection: '컬렉션',
   collectionControls: '컬렉션 조작',
 

@@ -295,6 +295,8 @@ export const uk: Messages = {
   underlay: 'Підкладка',
   wildcard: 'Wildcard',
   allocation: 'Розподіл',
+  signatureAllocation: 'Розподіл Сигнатури',
+  lastCstSigner: 'Останній CST-підписант',
   theCollection: 'Колекція',
   collectionControls: 'Керування колекцією',
 

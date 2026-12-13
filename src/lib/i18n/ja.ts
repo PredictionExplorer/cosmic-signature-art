@@ -297,6 +297,8 @@ export const ja: Messages = {
   underlay: '下層構造',
   wildcard: 'ワイルドカード',
   allocation: '割り当て',
+  signatureAllocation: 'シグネチャー配分',
+  lastCstSigner: '最後のCST署名者',
   theCollection: 'コレクション',
   collectionControls: 'コレクションの操作',
 

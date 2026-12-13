@@ -7,8 +7,10 @@ import { indexedWork } from '@/lib/art/collection-index';
 import { detailsFromIndexedWork } from '@/lib/art/details-validation';
 import { en } from '@/lib/i18n/en';
 import { ja } from '@/lib/i18n/ja';
+import { messages } from '@/lib/i18n/messages';
+import { locales } from '@/lib/i18n/routing';
 import type { Artwork } from '@/lib/art/types';
-import { EntryBody, EntryView } from './artwork-entry';
+import { EntryBody, EntryView, HeldEntry } from './artwork-entry';
 
 vi.mock('@/lib/art/server', () => ({
   getArtworkDetails: vi.fn(),
@@ -42,6 +44,26 @@ function paragraph(pattern: RegExp) {
 }
 
 describe('the entry', () => {
+  it.each(locales)(
+    'shows current allocation labels in %s and keeps the source traits',
+    (locale) => {
+      const t = messages(locale);
+      for (const [id, published, label] of [
+        [0, 'Final Gesture', t.signatureAllocation],
+        [1, 'Last CST Gesture', t.lastCstSigner],
+      ] as const) {
+        const indexed = indexedWork(id)!;
+        const { unmount } = render(
+          <HeldEntry work={artworkFromIndex(indexed)} locale={locale} t={t} />,
+        );
+        expect(screen.getByText(label)).toBeVisible();
+        expect(screen.queryByText(published)).not.toBeInTheDocument();
+        expect(indexed.traits.allocation).toBe(published);
+        unmount();
+      }
+    },
+  );
+
   it('types the work as a catalogue entry from the publisher’s own record', () => {
     const { container } = render(
       <EntryView

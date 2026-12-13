@@ -299,6 +299,8 @@ export const vi: Messages = {
   underlay: 'Lớp nền',
   wildcard: 'Wildcard',
   allocation: 'Phân bổ',
+  signatureAllocation: 'Phân bổ Signature',
+  lastCstSigner: 'Người ký bằng CST gần nhất',
   theCollection: 'Bộ sưu tập',
   collectionControls: 'Điều khiển bộ sưu tập',
 

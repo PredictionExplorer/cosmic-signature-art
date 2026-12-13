@@ -283,6 +283,8 @@ export const zh: Messages = {
   underlay: '底层结构',
   wildcard: 'Wildcard',
   allocation: '分配',
+  signatureAllocation: '签名分配',
+  lastCstSigner: '最后 CST 署名者',
   theCollection: '藏品全集',
   collectionControls: '藏品控制',
 

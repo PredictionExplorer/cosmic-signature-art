@@ -214,6 +214,13 @@ function Separator() {
   return <span className={styles.separator}>{SEPARATOR}</span>;
 }
 
+/** Earlier records use gesture names for two allocations. Keep the source traits intact. */
+function allocationLabel(value: string, t: Messages) {
+  if (value === 'Last CST Gesture') return t.lastCstSigner;
+  if (value === 'Final Gesture') return t.signatureAllocation;
+  return value;
+}
+
 /** The entry as typeset text: generated per work, every fact the publisher's own. */
 export function EntryView({
   work,
@@ -331,7 +338,8 @@ export function EntryView({
       </span>,
     );
   if (details?.wildcard) traits.push(<span key="wildcard">{t.wildcard}</span>);
-  if (details?.allocation) traits.push(<bdi key="allocation">{details.allocation}</bdi>);
+  if (details?.allocation)
+    traits.push(<bdi key="allocation">{allocationLabel(details.allocation, t)}</bdi>);
   // The fate is the one published name that makes a claim about the orbit ("Eternal Dance"), so
   // it is not the entry's title. It stands last among the publisher's names, labelled as
   // published and quoted, and the venue's own finding is the line under the still

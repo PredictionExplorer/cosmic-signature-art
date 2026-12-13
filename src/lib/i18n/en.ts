@@ -295,6 +295,8 @@ export const en = {
   underlay: 'Underlay',
   wildcard: 'Wildcard',
   allocation: 'Allocation',
+  signatureAllocation: 'Signature Allocation',
+  lastCstSigner: 'Last CST Signer',
   theCollection: 'The collection',
   collectionControls: 'Collection controls',
 
