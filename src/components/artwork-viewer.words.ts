@@ -12,6 +12,7 @@ import { ARTWORK_ROOM_WORDS } from './artwork-room.words';
 export const ARTWORK_VIEWER_WORDS = [
   'ink',
   'light',
+  'gravityLabel',
   'showInk',
   'showLight',
   'noInkPublished',

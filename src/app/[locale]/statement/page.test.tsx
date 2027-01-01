@@ -39,7 +39,10 @@ describe('the statement', () => {
     expect(screen.getByText(en.statementSigned)).toBeVisible();
     // A signed text that has changed says so, under its byline.
     expect(screen.getByText(en.statementCorrected)).toBeVisible();
-    expect(en.statementCorrected).toBe('Corrected November 2026: § 3 and § 6.');
+    expect(en.statementCorrected).toBe(
+      'Corrected November 2026: § 3 and § 6. In January 2027, § 2 added Gravity.',
+    );
+    for (const name of [en.light, en.ink, en.gravityLabel]) expect(en.statement2).toContain(name);
     expect(screen.getByRole('link', { name: `${en.collection} →` })).toHaveAttribute(
       'href',
       '/collection',

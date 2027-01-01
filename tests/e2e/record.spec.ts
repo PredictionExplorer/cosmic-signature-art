@@ -144,11 +144,21 @@ test('an artwork is typed as a catalogue entry from the publisher’s record, wi
     'href',
     'https://a1.cosmicsignature.com/metadata/31',
   );
-  // Every link here leaves the venue and says so, but Verify an orbit, which stays.
+  // The orbit verifier and the six views stay in the venue. Every file leaves it.
   const verifyOrbit = sources.getByRole('link', { name: t.verifyOrbit, exact: true });
   await expect(verifyOrbit).toHaveAttribute('href', '/verify/orbit/31');
   await expect(verifyOrbit).not.toContainText('↗');
-  await expect(sources.getByRole('link').filter({ hasNotText: '↗' })).toHaveCount(1);
+  const cameraViews = sources.getByRole('link', { name: t.gravityAllViews + ' →' });
+  await expect(cameraViews).toHaveAttribute('href', '/art/31?expression=gravity');
+  await expect(sources.getByRole('link').filter({ hasNotText: '↗' })).toHaveCount(2);
+  const photographs = sources.locator('details', { hasText: t.gravityFiles });
+  await photographs.locator('summary').click();
+  await expect(photographs.getByRole('link', { name: /6912 × 4468/ })).toHaveCount(6);
+  await expect(photographs.getByRole('link', { name: /6912 × 4468/ }).first()).toHaveAttribute(
+    'href',
+    new RegExp('/' + identity.seed + '/images/source/gravity(_syzygy)?_wall[.]png$'),
+  );
+  await photographs.locator('summary').click();
   // Verify a download: the published hashes in full, and a chosen file hashed in the browser.
   const download = sources.locator('details', { hasText: t.verifyDownload });
   await download.locator('summary').click();
@@ -200,8 +210,11 @@ test('a work is described to a search engine and a shared link in the venue’s 
     await expect(structured).toBeAttached();
     const data = JSON.parse((await structured.textContent())!) as Record<string, unknown>;
     expect(data.description, locale).toBe(said);
+    const pair = words.sentences
+      .replace('{first}', words.inkMedium)
+      .replace('{second}', words.lightMedium);
     expect(data.artMedium, locale).toBe(
-      words.sentences.replace('{first}', words.inkMedium).replace('{second}', words.lightMedium),
+      words.sentences.replace('{first}', pair).replace('{second}', words.gravityMedium),
     );
     // Never the token's English sentence ("… fate: eternal dance. Imprinted in Round 1 …"), and
     // no paper claimed of a simulated ground.

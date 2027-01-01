@@ -86,6 +86,37 @@ export const vi: Messages = {
   language: 'Ngôn ngữ',
   siteNavigation: 'Điều hướng chính',
   skip: 'Chuyển đến tác phẩm',
+  gravitySelected: 'Góc máy đã chọn',
+  gravityMedium: 'Lực hấp dẫn theo dấu ba vật thể trên lưới vàng chuyển động.',
+  previousPhoto: 'Ảnh trước',
+  nextPhoto: 'Ảnh tiếp theo',
+  gravityLabel: 'Lực hấp dẫn',
+  gravitySyzygy: 'Che khuất kép',
+  gravityEclipse: 'Che khuất',
+  gravitySlingshot: 'Trợ lực hấp dẫn',
+  gravityHorizon: 'Chân trời',
+  gravityOrbit: 'Quỹ đạo',
+  gravityInscription: 'Nét khắc',
+  gravityCamera: 'Máy quay',
+  gravityStep: 'Bước ghi hình',
+  gravityElevation: 'Góc nâng',
+  gravityAzimuth: 'Góc phương vị',
+  gravityRoll: 'Góc nghiêng',
+  gravityCoverage: 'Tỉ lệ diện tích bị che',
+  gravityDescription:
+    'Lưới vàng xoay cùng mặt phẳng đi qua ba vật thể. Độ lõm của lưới và kích thước các đĩa chỉ mang tính minh họa.',
+  gravityFreeze: 'Dừng ở thời điểm che khuất',
+  gravityPending: 'Phim đang được chuẩn bị.',
+  gravityMissing: 'Góc nhìn này hiện không có sẵn.',
+  gravityLoading: 'Đang tải Lực hấp dẫn…',
+  gravityAllViews: 'Góc máy',
+  gravityFiles: 'Độ phân giải đầy đủ',
+  gravityMaster: 'Bản phim gốc',
+  gravityBack: 'Trở về bộ sưu tập',
+  gravityIntro:
+    'Gần đường chân trời, một đĩa tối có thể che khuất cả hai ngôi sao. Nhìn từ trên cao, những quỹ đạo ấy mở ra thành bức vẽ ba nét.',
+  gravityArtTitle: 'Một quỹ đạo, ba hình thức biểu đạt',
+  gravityGallery: 'Khám phá Lực hấp dẫn',
   ink: 'Mực',
   light: 'Ánh sáng',
   film: 'Phim',
@@ -142,7 +173,7 @@ export const vi: Messages = {
     'Những quỹ đạo ấy đưa sắc tố vào mô phỏng chất lưu tuân theo phương trình Navier–Stokes. Dòng chảy kéo giãn, gấp cuộn và khuếch tán mực trên nền giấy có sắc ấm.',
   expressionTitle: 'Một danh tính. Nhiều biểu đạt.',
   expressionCopy:
-    'Ánh sáng và Mực là những cách kết xuất khác nhau của cùng một tác phẩm tạo sinh. Phim hé lộ quá trình; ảnh tĩnh lưu lại dấu vết cuối cùng. Những biểu đạt mới có thể bổ sung vào hệ này mà không tạo thêm token.',
+    'Ánh sáng, Mực và Lực hấp dẫn cùng đi theo một quỹ đạo đã ghi. Mỗi hình thức biểu đạt đều thuộc cùng một tác phẩm và một token.',
   processNote:
     'Các phim được hiển thị là bản kết xuất tác phẩm đã ghi lại, không phải mô phỏng trực tiếp chạy trong trình duyệt này.',
   auctionTitle: 'Chuyển động tiếp theo.',
@@ -339,7 +370,7 @@ export const vi: Messages = {
   glossarySignature:
     'Một Signature là một token: một hạt giống, một quỹ đạo được ghi lại, mọi bản kết xuất đã công bố của quỹ đạo ấy.',
   glossaryExpression:
-    'Một biểu đạt là một lần kết xuất có chủ ý của quỹ đạo ấy. Ánh sáng và Mực là hai biểu đạt, ngang hàng nhau.',
+    'Mỗi hình thức biểu đạt là một diễn giải nghệ thuật về quỹ đạo đã ghi. Bộ sưu tập có Ánh sáng, Mực và Lực hấp dẫn.',
   glossaryUnderlay: 'Lớp nền là cấu trúc phụ được vẽ bên dưới cấu trúc chính, với độ mờ đã nêu.',
   glossarySpectralClass:
     'Lớp quang phổ theo thang sao, từ O xanh nhất đến M đỏ nhất, đọc từ bước sóng chủ đạo của bảng màu.',
@@ -365,9 +396,10 @@ export const vi: Messages = {
   // Tuyên ngôn
   shapeOfMotion: 'Hình dáng của chuyển động.',
   statementLine:
-    'Mỗi tác phẩm là một quỹ đạo ba vật thể được ghi lại, kết xuất hai lần, thành ánh sáng và thành mực. Cả hai là cùng một token.',
+    'Một quỹ đạo của ba vật thể trong Ánh sáng, Mực và Lực hấp dẫn. Cả ba thuộc cùng một token.',
   statementSigned: 'Cosmic Signature · Tháng 10 năm 2026',
-  statementCorrected: 'Đính chính tháng 11 năm 2026: § 3 và § 6.',
+  statementCorrected:
+    'Đính chính tháng 11 năm 2026: § 3 và § 6. Tháng 1 năm 2027, § 2 bổ sung Lực hấp dẫn.',
   homeLine: 'Ba vật thể, mỗi vật hút hai vật còn lại.',
   homeLineLight: 'Đây là một lần phơi sáng lâu ghi lại chuyển động của chúng.',
   homeLineInk: 'Đây là mực mà chuyển động của chúng đã khuấy lên.',
@@ -384,7 +416,7 @@ export const vi: Messages = {
   statement1:
     'Một Signature là một token. Phía sau nó là một hạt giống, một quỹ đạo ba vật thể được ghi lại, và mọi bản kết xuất của quỹ đạo ấy mà chúng tôi đã công bố. Không gì được vẽ bằng tay, và không gì được vẽ hai lần.',
   statement2:
-    'Mỗi quỹ đạo được kết xuất hai lần, thành Ánh sáng và thành Mực. Trong Ánh sáng, ba vật thể để lại những dải sáng trên nền đen. Trong Mực, cùng chuyển động ấy đưa mực tàu qua một chất lưu mô phỏng lên nền giấy kozo. Đó là hai biểu đạt của một tác phẩm, ngang hàng nhau; không bên nào là bản gốc của bên kia.',
+    'Trong Ánh sáng, ba vật thể để lại dải sáng trên nền đen. Trong Mực, chuyển động của chúng đưa mực tàu qua chất lưu mô phỏng lên giấy kozo. Trong Lực hấp dẫn, máy quay đi theo mặt phẳng của ba vật thể. Ba điểm thẳng hàng lúc che khuất tách ra, vẽ nên những đường vàng, xanh và đỏ.',
   statement3:
     'Chúng tôi chọn ba vật thể vì ba là con số nhỏ nhất mà lực hấp dẫn không cho một công thức nào dùng được. Hai vật thể gắn kết với nhau lặp lại một hình elip, được biết trước trọn vẹn. Ba vật thể thì phải tính, từng bước một. Đường đi của chúng được định bởi trạng thái ban đầu đến chữ số cuối cùng, và một thay đổi ở chữ số thập phân thứ mười hai của trạng thái ấy có thể làm thay đổi những gì theo sau: trang của mỗi tác phẩm thử điều đó, trong mục “Một phần nghìn tỷ”. Đó là phẩm chất chúng tôi muốn mỗi tác phẩm mang theo.',
   statement4:

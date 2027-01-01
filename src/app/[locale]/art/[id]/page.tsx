@@ -21,6 +21,10 @@ import { workNumber } from '@/lib/art/number';
 import { getInterpretation, isExpression, type Artwork, type ArtworkResult } from '@/lib/art/types';
 import { heldWork, type HeldWork } from '@/lib/art/held';
 import { artworkSharingImage } from '@/lib/art/sharing';
+import { GravityViewer } from '@/components/gravity-viewer';
+import { GRAVITY_WORDS } from '@/components/gravity-viewer.words';
+import { isGravityView } from '@/lib/art/gravity';
+import { getGravityIndex, resolveGravityRelease } from '@/lib/art/server';
 import { ArtworkViewer } from '@/components/artwork-viewer';
 import { ARTWORK_VIEWER_WORDS } from '@/components/artwork-viewer.words';
 import type { Neighbour, Neighbours } from '@/components/artwork-neighbours';
@@ -127,6 +131,45 @@ export default async function ArtworkPage({
   const t = messages(locale);
   const query = await searchParams;
   const requestedExpression = artworkViewParams(query).get('expression') ?? undefined;
+  if (requestedExpression === 'gravity') {
+    const [cached, wall] = await Promise.all([getArtwork(tokenId), getGravityIndex()]);
+    if (cached.status === 'not-found') notFound();
+    const record = await resolveGravityRelease(cached, wall);
+    const work = record.artwork;
+    if (work?.gravity) {
+      const initial = isGravityView(query.angle) ? query.angle : 'cover';
+      const index = wall?.findIndex((row) => row.id === work.id && row.seed === work.seed) ?? -1;
+      return (
+        <main id="main" className="work-page" data-opening-expression="gravity">
+          <GravityViewer
+            key={work.id + '-' + initial}
+            series={work.gravity}
+            t={words(t, GRAVITY_WORDS)}
+            locale={locale}
+            initial={initial}
+            previous={index > 0 ? wall?.[index - 1].id : undefined}
+            next={index >= 0 ? wall?.[index + 1]?.id : undefined}
+            ink={!!getInterpretation(work, 'ink')?.still}
+          />
+          <ArtworkEntry result={record} fallback={work} locale={locale} t={t} query={query} />
+        </main>
+      );
+    }
+    return (
+      <main id="main" className="section-wrap empty-state">
+        <h1>
+          {workNumber(tokenId)} · {t.gravityLabel}
+        </h1>
+        <p role="status">{t.gravityMissing}</p>
+        <Link className="text-link" href={localizedPath(locale, '/art/' + tokenId)}>
+          {t.enterWork}
+        </Link>
+        <Link className="text-link" href={localizedPath(locale, '/collection?expression=gravity')}>
+          {t.gravityBack}
+        </Link>
+      </main>
+    );
+  }
   const indexed = indexedWork(tokenId);
   const registry = getCuratedArtwork(tokenId);
   // Only an expression the registry or the index publishes may shape the opening; anything

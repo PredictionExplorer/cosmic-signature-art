@@ -8,6 +8,7 @@ import { words } from '@/lib/i18n/words';
 import { indexedAssetUrl, indexedWork, type IndexedWork } from '@/lib/art/collection-index';
 import { workOrbit } from '@/lib/art/orbit-records';
 import { NBSP, SEPARATOR, unbroken } from '@/lib/typography';
+import { GRAVITY_LABELS } from './gravity-viewer.words';
 import { CopyButton } from './copy-button';
 import { VerifyDownload, type VerifiableFile } from './verify-download';
 import { VERIFY_DOWNLOAD_WORDS } from './verify-download.words';
@@ -178,6 +179,27 @@ export function ArtworkSources({
     (film.delivery === 'original-web' ? film.sha256 : undefined) ??
     indexedHash;
   const verifiable: VerifiableFile[] = [];
+  const gravity = work.gravity;
+  const files: { url: string; label: string; hash: string }[] = [];
+  if (gravity) {
+    const add = (url: string, label: string) => {
+      const path = manifestPath(url);
+      if (!path || !gravity.hashes[path]) return;
+      const hash = gravity.hashes[path];
+      files.push({ url, label, hash });
+      verifiable.push({ label: t.gravityLabel + SEPARATOR + label, path, sha256: hash });
+    };
+    for (const photo of gravity.photos) {
+      const name = t[GRAVITY_LABELS[photo.name]];
+      add(photo.full, line([name, 'WebP', '3456 × 2234']));
+      add(photo.print, line([name, 'PNG', '3456 × 2234']));
+      add(photo.wall, line([name, 'PNG', '6912 × 4468']));
+    }
+    if (gravity.film) {
+      add(gravity.film.url, line([t.film, 'H.264', '3456 × 2234']));
+      add(gravity.film.master, line([t.gravityMaster, 'HEVC', '3456 × 2234']));
+    }
+  }
   return (
     <section className={styles.sources} aria-labelledby="sources-title">
       <h2 id="sources-title" className={styles.sectionTitle}>
@@ -280,7 +302,34 @@ export function ArtworkSources({
             </article>
           );
         })}
-        {!work.media.length ? <p className={styles.note}>{t.noMediaFiles}</p> : null}
+        {files.length ? (
+          <article className={styles.edition}>
+            <h3>{t.gravityLabel}</h3>
+            <details>
+              <summary className={styles.gravitySummary}>{t.gravityFiles}</summary>
+              <ul>
+                {files.map((f) => (
+                  <li key={f.url}>
+                    <a href={f.url} target="_blank" rel="noreferrer">
+                      {f.label}
+                      {NBSP}↗
+                    </a>
+                    <CopyButton className={styles.copy} value={f.hash} {...copy} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <Link
+              className="text-link"
+              href={localizedPath(locale, `/art/${work.id}?expression=gravity`)}
+            >
+              {t.gravityAllViews} →
+            </Link>
+          </article>
+        ) : null}
+        {!work.media.length && !files.length ? (
+          <p className={styles.note}>{t.noMediaFiles}</p>
+        ) : null}
       </div>
       {verifiable.length ? (
         <VerifyDownload files={verifiable} t={words(t, VERIFY_DOWNLOAD_WORDS)} />

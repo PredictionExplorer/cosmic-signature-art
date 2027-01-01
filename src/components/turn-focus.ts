@@ -22,7 +22,7 @@ import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 const LIVE = '[data-layer-state="current"]';
 const LEFT = '[data-layer-state="twin"]';
 /** What marks each of the strip's words: a word of one layer has its match in the other. */
-const WORDS = ['[data-turn]', '[data-film-word]', '[data-after-the-frame]'];
+const WORDS = ['[data-turn]', '[data-film-word]', '[data-gravity-word]', '[data-after-the-frame]'];
 const OPTIONS = '[data-viewing-options]';
 
 /**

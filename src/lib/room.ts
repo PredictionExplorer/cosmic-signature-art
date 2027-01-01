@@ -26,8 +26,13 @@ export const NIGHT_ROUTES: readonly string[] = [
 
 /** Views of the collection that open on black: the Spectrum wall and the Light section. */
 function nightView(path: string, search: string): boolean {
-  if (path !== '/collection') return false;
   const params = new URLSearchParams(search);
+  if (
+    params.get('expression') === 'gravity' &&
+    (path === '/collection' || /^\/art\/\d+$/.test(path))
+  )
+    return true;
+  if (path !== '/collection') return false;
   return params.get('order') === 'spectrum' || params.get('expression') === 'light';
 }
 
@@ -67,7 +72,8 @@ export function roomScript({ poolSize, pinned }: { poolSize: number; pinned?: st
     "var p=s.join('/')||'/';",
     'var q=new URLSearchParams(location.search);',
     "var n=r.some(function(x){return p===x||p.indexOf(x+'/')===0})||",
-    "(p==='/collection'&&(q.get('order')==='spectrum'||q.get('expression')==='light'));",
+    "(p==='/collection'&&(q.get('order')==='spectrum'||q.get('expression')==='light'))||",
+    "(q.get('expression')==='gravity'&&(p==='/collection'||/^\\/art\\/\\d+$/.test(p)));",
     "if(!n&&(p==='/'||/^\\/art\\/[^/]+$/.test(p))){",
     "var e=q.get('expression');",
     "if(e!=='ink'&&e!=='light'){",

@@ -16,6 +16,7 @@ export const INDEX_SHEET_WORDS = [
   'hangAlone',
   'ink',
   'light',
+  'gravityLabel',
   'collectionViews',
   'allTheLight',
   'orrery',

@@ -440,9 +440,11 @@ export function EntryView({
   // entry words it, and the line under the still as the description, never the token's English
   // text (src/lib/art/work-description.ts). No surface is named: the work is digital, and its
   // kozo ground is simulated with the fluid that crosses it.
-  const media = [ink ? t.inkMedium : null, light ? t.lightMedium : null].filter(
-    (medium) => medium !== null,
-  );
+  const media = [
+    ink ? t.inkMedium : null,
+    light ? t.lightMedium : null,
+    work.gravity ? t.gravityMedium : null,
+  ].filter((medium) => medium !== null);
   const structured = {
     '@context': 'https://schema.org',
     '@type': 'VisualArtwork',
@@ -513,7 +515,8 @@ export function EntryView({
           <Mark n={1} t={t} />
           {ink ? ` ${t.inkMedium}` : ''}
           {light ? ` ${t.lightMedium}` : ''}
-          {ink || light ? <Mark n={2} t={t} /> : null}
+          {work.gravity ? ` ${t.gravityMedium}` : ''}
+          {ink || light || work.gravity ? <Mark n={2} t={t} /> : null}
         </p>
         {frame?.width && frame.height ? (
           <p>

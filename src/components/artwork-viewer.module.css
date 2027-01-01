@@ -113,6 +113,18 @@
 .line :global(.folio)::first-letter {
   text-transform: uppercase;
 }
+/* The film readout and Gravity share the strip. Leave both lines of the
+   longest caption intact at the narrow end of the desktop layout, keeping
+   the text size, the outside margins and every control's 44px target. */
+@media (min-width: 1280px) and (max-width: 1379.98px) {
+  .room :global(.strip[data-line]):has([data-gravity-word]) {
+    column-gap: 12px;
+  }
+  .wordsRow:has([data-gravity-word]) {
+    column-gap: 10px;
+  }
+}
+
 /* Between a phone and a wide desk the line has a row of its own under the numeral and the
    words (plate.module.css): 56 px for theirs, two lines of 21 px, and 18 px beneath. In a room
    tall enough to spare it the plate is fitted to what is left, so the work, its words and its
@@ -252,6 +264,13 @@
   }
   .wordsRow {
     gap: 0 9px;
+  }
+  /* Fractional glyph advances shift the row between pixel boundaries.
+     Allow a pixel for rounding on either side of the 44px target. */
+  .wordsRow .word,
+  .wordsRow [data-viewing-options] {
+    min-width: 45px;
+    min-height: 45px;
   }
   .state {
     padding-bottom: 9px;

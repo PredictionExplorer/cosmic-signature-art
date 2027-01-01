@@ -83,6 +83,37 @@ export const en = {
   language: 'Language',
   siteNavigation: 'Main',
   skip: 'Skip to artwork',
+  gravitySelected: 'Selected views',
+  gravityMedium: 'Gravity follows the three bodies on a moving gold mesh.',
+  previousPhoto: 'Previous photograph',
+  nextPhoto: 'Next photograph',
+  gravityLabel: 'Gravity',
+  gravitySyzygy: 'Double eclipse',
+  gravityEclipse: 'Eclipse',
+  gravitySlingshot: 'Slingshot',
+  gravityHorizon: 'Horizon',
+  gravityOrbit: 'Orbit',
+  gravityInscription: 'Inscription',
+  gravityCamera: 'Camera',
+  gravityStep: 'Recorded step',
+  gravityElevation: 'Elevation',
+  gravityAzimuth: 'Azimuth',
+  gravityRoll: 'Roll',
+  gravityCoverage: 'Area obscured',
+  gravityDescription:
+    'The gold mesh turns with the plane through the three bodies. Its dips and the sizes of the discs are illustrative.',
+  gravityFreeze: 'Pause at eclipse',
+  gravityPending: 'The film is still being prepared.',
+  gravityMissing: 'This view is unavailable.',
+  gravityLoading: 'Loading Gravity…',
+  gravityAllViews: 'Camera views',
+  gravityFiles: 'Full resolution',
+  gravityMaster: 'Film master',
+  gravityBack: 'Back to the collection',
+  gravityIntro:
+    'Near the horizon, one dark disc can eclipse both stars. Seen from above, the same paths open into a drawing in three strokes.',
+  gravityArtTitle: 'One orbit, three expressions',
+  gravityGallery: 'Explore Gravity',
   ink: 'Ink',
   light: 'Light',
   film: 'Film',
@@ -139,7 +170,7 @@ export const en = {
     'Those trajectories carry pigment into a fluid simulation governed by the Navier–Stokes equations. Currents stretch, fold and diffuse the ink across a warm paper ground.',
   expressionTitle: 'One identity. Many expressions.',
   expressionCopy:
-    'Light and Ink are different renderings of the same generative work. Films reveal the process; stills preserve its final trace. New expressions can join this family without creating another token.',
+    'Light, Ink and Gravity follow the same recorded orbit. Each expression belongs to one work and one token.',
   processNote:
     'The displayed films are recorded renderings of the artwork, not live simulations running in this browser.',
   auctionTitle: 'The next movement.',
@@ -336,7 +367,7 @@ export const en = {
   glossarySignature:
     'A Signature is one token: one seed, one recorded orbit, every published rendering of it.',
   glossaryExpression:
-    'An expression is one authored rendering of that orbit. Light and Ink are two, of equal standing.',
+    'An expression is an artist’s rendering of a recorded orbit. This collection presents Light, Ink and Gravity.',
   glossaryUnderlay:
     'The underlay is the secondary structure drawn beneath the primary one, at the stated opacity.',
   glossarySpectralClass:
@@ -364,9 +395,9 @@ export const en = {
   // The statement
   shapeOfMotion: 'The shape of motion.',
   statementLine:
-    'Each work is one recorded three-body orbit, rendered twice, as light and as ink. Both are the same token.',
+    'One orbit of three bodies, seen in Light, Ink and Gravity. All three belong to the same token.',
   statementSigned: 'Cosmic Signature · October 2026',
-  statementCorrected: 'Corrected November 2026: § 3 and § 6.',
+  statementCorrected: 'Corrected November 2026: § 3 and § 6. In January 2027, § 2 added Gravity.',
   // The line under a still, sentence by sentence: the home's, with its second sentence for each
   // material, and a work's (src/lib/art/fate-line.ts)
   homeLine: 'Three bodies, each pulling on the other two.',
@@ -385,7 +416,7 @@ export const en = {
   statement1:
     'A Signature is one token. Behind it stand one seed, one recorded orbit of three bodies, and every rendering we have published of that orbit. Nothing is drawn by hand, and nothing is drawn twice.',
   statement2:
-    'Each orbit is rendered twice, as Light and as Ink. In Light the three bodies leave luminous ribbons on black. In Ink the same motion carries sumi through a simulated fluid onto a kozo ground. They are two expressions of one work, of equal standing; neither is the original of the other.',
+    'In Light, three bodies leave luminous ribbons on black. In Ink, their motion carries sumi through a simulated fluid onto kozo paper. In Gravity, the camera follows their changing plane. The same three points that line up in an eclipse spread apart to leave a drawing in gold, blue and red.',
   statement3:
     'We chose three bodies because three is the smallest number for which gravity gives no formula one can use. Two bound bodies repeat one ellipse, known whole in advance. Three must be computed, step by step. Their paths are fixed by their start to the last decimal, and a change in the twelfth decimal of that start can change what follows: each work’s page tries it, under One part in a trillion. That is the quality we wanted every work to carry.',
   statement4:

@@ -1,4 +1,5 @@
 /** Public, serializable art records. Safe to import from client components. */
+import type { GravitySet } from './gravity';
 import { ART_WIDTH } from './constants';
 /**
  * Where a record was read. `live` is the indexer's own answer. The other two are the venue's
@@ -8,7 +9,7 @@ import { ART_WIDTH } from './constants';
  */
 export type ArtSource = 'live' | 'curated-fallback' | 'index-snapshot';
 export type InterpretationId = 'light' | 'ink' | (string & {});
-/** The two authored expressions; any other interpretation id is a future medium. */
+/** The pair with a measured crossing and a reversible settling film. Gravity has its own clock. */
 export type Expression = 'light' | 'ink';
 export function isExpression(id: InterpretationId): id is Expression {
   return id === 'light' || id === 'ink';
@@ -150,6 +151,8 @@ export interface ArtInterpretation {
 }
 
 export interface Artwork {
+  /** Validated seed-bound photographs. Only a work page receives the full set. */
+  gravity?: GravitySet;
   id: number;
   title: string;
   seed?: `0x${string}`;

@@ -1,7 +1,8 @@
 import { curatedArtworks, getCuratedArtwork, withCuratedMedia } from './catalog';
 import { artworkFromIndex } from './collection-cards';
 import { indexedWork } from './collection-index';
-import { MAX_COLLECTION_LIMIT, MEDIA_REVALIDATE_SECONDS } from './constants';
+import { gravityFromManifest } from './gravity';
+import { MAX_COLLECTION_LIMIT, MEDIA_REVALIDATE_SECONDS, seedPackageUrl } from './constants';
 import { parseMediaManifest, preferVerifiedLocalDelivery } from './media';
 import { parseArtworkId, parseTokenRecord, successEnvelopeSchema } from './validation';
 import { createArtRequest, ArtReadError as ReadError, type ArtFetchLike } from './request';
@@ -58,7 +59,7 @@ function heldRecord(id: number): ArtworkResult {
 export function createArtRepository(config: { fetch?: ArtFetchLike; timeoutMs?: number } = {}) {
   const request = createArtRequest(config);
 
-  async function hydrateMedia(artwork: Artwork): Promise<ArtworkResult> {
+  async function hydrateMedia(artwork: Artwork, focused = false): Promise<ArtworkResult> {
     if (!artwork.provenance.manifestUrl)
       return { artwork, status: 'found', source: 'live', notice: 'media-unavailable' };
     try {
@@ -66,8 +67,13 @@ export function createArtRepository(config: { fetch?: ArtFetchLike; timeoutMs?: 
       const parsed = parseMediaManifest(raw, artwork);
       if (parsed === null) throw new ReadError();
       const media = preferVerifiedLocalDelivery(artwork, parsed);
+      const gravity =
+        focused && artwork.seed
+          ? gravityFromManifest(raw, seedPackageUrl(artwork.seed, ''))
+          : undefined;
       artwork = {
         ...artwork,
+        ...(gravity && gravity.id === artwork.id ? { gravity } : {}),
         media,
         availability: {
           ...artwork.availability,
@@ -108,7 +114,7 @@ export function createArtRepository(config: { fetch?: ArtFetchLike; timeoutMs?: 
       if (!successEnvelopeSchema.safeParse(raw).success) throw new ReadError();
       const record = parseTokenRecord(object(raw).TokenInfo);
       if (!record || record.id !== id) throw new ReadError();
-      return await hydrateMedia(withCuratedMedia(record));
+      return await hydrateMedia(withCuratedMedia(record), true);
     } catch (error) {
       if (error instanceof ReadError && error.notFound)
         return { artwork: null, status: 'not-found', source: 'live' };

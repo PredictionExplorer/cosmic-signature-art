@@ -432,7 +432,9 @@ test(
     const directory = await mkdtemp(join(tmpdir(), 'plate-rung-'));
     try {
       // A second of film at the clip's size whose every frame differs: smooth waves travelling
-      // at unrelated rates.
+      // at unrelated rates. Specify the conversion matrix and tag the source
+      // like the production film. Otherwise different FFmpeg builds may
+      // compare an untagged reference decoded as BT.601 with a BT.709 clip.
       const film = join(directory, 'film.mp4');
       await command('ffmpeg', [
         '-hide_banner',
@@ -443,7 +445,7 @@ test(
         '-f',
         'lavfi',
         '-i',
-        "color=s=640x414:r=60:d=1,geq=r='128+96*sin(2*PI*(X/320+N/37))':g='128+96*sin(2*PI*(Y/207+N/53))':b='128+96*sin(2*PI*((X+Y)/400-N/29))',scale=1280:828",
+        "color=s=640x414:r=60:d=1,geq=r='128+96*sin(2*PI*(X/320+N/37))':g='128+96*sin(2*PI*(Y/207+N/53))':b='128+96*sin(2*PI*((X+Y)/400-N/29))',scale=1280:828:out_color_matrix=bt709,format=yuv420p,setparams=range=limited:colorspace=bt709:color_primaries=bt709:color_trc=bt709",
         '-c:v',
         'libx264',
         '-preset',
