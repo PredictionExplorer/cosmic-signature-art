@@ -82,7 +82,9 @@ function Projection({
   const [fallback, setFallback] = useState(false);
   const small = mobile || fallback;
   const player = useRef<HTMLVideoElement | null>(null);
-  const [position, setPosition] = useState<number>();
+  // WebKit can discard a seek issued before the timeline is known. Retain the
+  // requested position across source failover and consume it once metadata arrives.
+  const pendingSeek = useRef<number | undefined>(undefined);
   const failed = attempt >= ART_MEDIA_ORIGINS.length;
   const url = alternate(small ? film.mobile : film.url, attempt);
   const attach = useCallback(
@@ -126,10 +128,16 @@ function Projection({
     const video = player.current;
     if (!video) return;
     video.pause();
-    if (!video.readyState) video.preload = 'metadata';
-    video.currentTime = exposureTime(film.apexFrame);
+    const time = exposureTime(film.apexFrame);
+    if (video.readyState === 0) {
+      pendingSeek.current = time;
+      video.preload = 'metadata';
+    } else {
+      pendingSeek.current = undefined;
+      video.currentTime = time;
+    }
   }
-  const go = play && !paused && !reducedMotion && !sheet && attempt === 0 && position === undefined;
+  const go = play && !paused && !reducedMotion && !sheet && attempt === 0 && !fallback;
   return (
     <>
       <div className={styles.gate}>
@@ -144,16 +152,21 @@ function Projection({
             playsInline
             muted
             autoPlay={go}
-            preload={go ? 'metadata' : 'none'}
+            preload={go || fallback || attempt > 0 ? 'metadata' : 'none'}
             poster={poster.preview}
             width={3456}
             height={2234}
             aria-label={workNumber(series.id) + ' · ' + t.gravityLabel + ' · ' + t.film}
             onLoadedMetadata={(e) => {
-              if (position !== undefined) e.currentTarget.currentTime = position;
+              const time = pendingSeek.current;
+              if (time !== undefined) {
+                pendingSeek.current = undefined;
+                e.currentTarget.pause();
+                e.currentTarget.currentTime = time;
+              }
             }}
             onError={(e) => {
-              setPosition(e.currentTarget.currentTime);
+              pendingSeek.current ??= e.currentTarget.currentTime;
               if (!small) {
                 setFallback(true);
                 setAttempt(0);

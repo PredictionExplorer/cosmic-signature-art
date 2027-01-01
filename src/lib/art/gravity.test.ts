@@ -1,77 +1,15 @@
+import { gravityManifest } from '../../../tests/gravity-manifest';
 import { it, expect, describe, vi } from 'vitest';
 import { parseTokenRecord } from './validation';
-import { resolveGravityRelease } from './gravity-index';
+import { getGravityIndex, resolveGravityRelease } from './gravity-index';
 import { seedPackageUrl } from './constants';
 import type { ArtworkResult } from './types';
-import {
-  gravityFromManifest,
-  gravityIndex,
-  gravityPhoto,
-  gravityViews,
-  isGravityView,
-} from './gravity';
+import { gravityFromManifest, gravityIndex, gravityPhoto, isGravityView } from './gravity';
 const seed = '0x' + '1'.repeat(64);
 const base = 'https://media.example/images/new/cosmicsignature/' + seed + '/';
 
-function sample() {
-  const assets: Array<{
-    role: string;
-    path: string;
-    kind: string;
-    format: string;
-    width: number;
-    height: number;
-    bytes: number;
-    sha256: string;
-    fps?: number;
-    duration_seconds?: number;
-  }> = [];
-  const add = (role: string, path: string, width: number, height: number, video = false) => {
-    assets.push({
-      role,
-      path,
-      kind: video ? 'video' : 'image',
-      format: path.split('.').at(-1) ?? '',
-      width,
-      height,
-      bytes: 10,
-      sha256: 'c'.repeat(64),
-      ...(video ? { fps: 60, duration_seconds: 59 } : {}),
-    });
-  };
-  for (const name of gravityViews) {
-    const key = name === 'horizon' ? 'gravity' : 'gravity_' + name;
-    add(key + '_web_full', 'images/web/' + key + '_full.webp', 3456, 2234);
-    add(key + '_web_preview', 'images/web/' + key + '_preview.webp', 1728, 1117);
-    add(key + '_web_card', 'images/web/' + key + '_card.webp', 864, 559);
-    add(key + '_source_master', 'images/source/' + key + '.png', 3456, 2234);
-    add(key + '_wall', 'images/source/' + key + '_wall.png', 6912, 4468);
-  }
-  add('gravity_web', 'videos/web/gravity.mp4', 3456, 2234, true);
-  add('gravity_mobile_web', 'videos/web/gravity_mobile.mp4', 1296, 838, true);
-  add('gravity_hq', 'videos/hq/gravity.mp4', 3456, 2234, true);
-  return {
-    schema_version: 2,
-    assets,
-    gravity: {
-      version: 1,
-      algorithm: 'gravity-v1',
-      token_id: 0,
-      renderer: 'cpu',
-      seed,
-      cover: 'horizon',
-      views: gravityViews.map((name, i) => ({
-        name,
-        step: i + 1,
-        elevation: 2,
-        yaw: 83,
-        roll: -12,
-        coverage: i === 0 ? [0.32, 0.5] : i === 1 ? [0.61] : [],
-      })),
-      film: { fps: 60, frames: 3540, apex_frame: 158, same_view: true },
-    },
-  };
-}
+const sample = () => gravityManifest(seed);
+
 describe('Gravity media', () => {
   it('uses the selected cover with canonical names and preserves independent views', () => {
     const doc = gravityFromManifest(sample(), base);
@@ -113,21 +51,23 @@ describe('Gravity media', () => {
     const still = sample();
     still.assets.pop();
     const request = vi.fn().mockResolvedValueOnce(still).mockResolvedValueOnce(sample());
-    const fresh = await resolveGravityRelease(held, [published], request);
+    const fresh = await resolveGravityRelease(held, [published], { request });
     expect(request).toHaveBeenCalledWith(
       seedPackageUrl(work.seed!, 'metadata/assets.json?gravity=v1-stills'),
       300,
     );
     expect(fresh.artwork?.gravity?.photos).toHaveLength(6);
     expect(held.artwork?.gravity).toBeUndefined();
-    expect(await resolveGravityRelease(fresh, [published], request)).toBe(fresh);
-    const withFilm = await resolveGravityRelease(fresh, [{ ...published, film: true }], request);
+    expect(await resolveGravityRelease(fresh, [published], { request })).toBe(fresh);
+    const withFilm = await resolveGravityRelease(fresh, [{ ...published, film: true }], {
+      request,
+    });
     expect(request).toHaveBeenLastCalledWith(
       seedPackageUrl(work.seed!, 'metadata/assets.json?gravity=v1-film'),
       300,
     );
     expect(withFilm.artwork?.gravity?.film?.apexFrame).toBe(158);
-    expect(await resolveGravityRelease(withFilm, [published], request)).toBe(withFilm);
+    expect(await resolveGravityRelease(withFilm, [published], { request })).toBe(withFilm);
     expect(request).toHaveBeenCalledTimes(2);
   });
   it('keeps the known record on an identity conflict or a failed read', async () => {
@@ -135,12 +75,89 @@ describe('Gravity media', () => {
     const held: ArtworkResult = { artwork: work, source: 'live', status: 'found' };
     const entry = { id: 0, seed: work.seed!, cover: 'horizon' as const, film: true };
     const read = vi.fn().mockRejectedValueOnce(new Error()).mockResolvedValueOnce(sample());
-    expect(await resolveGravityRelease(held, [{ ...entry, id: 9 }], read)).toBe(held);
-    expect(await resolveGravityRelease(held, [{ ...entry, seed: '0x123' }], read)).toBe(held);
+    expect(await resolveGravityRelease(held, [{ ...entry, id: 9 }], { request: read })).toBe(held);
+    expect(
+      await resolveGravityRelease(held, [{ ...entry, seed: '0x123' }], { request: read }),
+    ).toBe(held);
     expect(read).not.toHaveBeenCalled();
-    expect(await resolveGravityRelease(held, [entry], read)).toBe(held);
-    expect(await resolveGravityRelease(held, [{ ...entry, cover: 'orbit' }], read)).toBe(held);
+    expect(await resolveGravityRelease(held, [entry], { request: read })).toBe(held);
+    expect(
+      await resolveGravityRelease(held, [{ ...entry, cover: 'orbit' }], { request: read }),
+    ).toBe(held);
   });
+  it('gets a shared film once when both cached documents still show photographs', async () => {
+    const work = parseTokenRecord({ TokenId: 0, Seed: seed })!;
+    const pictures = sample();
+    pictures.assets.pop();
+    const held: ArtworkResult = {
+      artwork: { ...work, gravity: gravityFromManifest(pictures, base) },
+      source: 'live',
+      status: 'found',
+    };
+    const row = { id: 0, seed: work.seed!, cover: 'horizon' as const, film: false };
+    const request = vi.fn().mockResolvedValue(sample());
+    expect(await resolveGravityRelease(held, [row], { view: 'orbit', request })).toBe(held);
+    expect(request).not.toHaveBeenCalled();
+    const released = await resolveGravityRelease(held, [row], { view: 'film', request });
+    expect(request).toHaveBeenCalledWith(
+      seedPackageUrl(work.seed!, 'metadata/assets.json?gravity=v1-film'),
+      0,
+    );
+    expect(released.artwork?.gravity?.film?.apexFrame).toBe(158);
+    expect(await resolveGravityRelease(released, [row], { view: 'film', request })).toBe(released);
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(held.artwork?.gravity?.film).toBeUndefined();
+  });
+  it('keeps the known photographs if a direct film lookup cannot be verified', async () => {
+    const work = parseTokenRecord({ TokenId: 0, Seed: seed })!;
+    const pictures = sample();
+    pictures.assets.pop();
+    const held: ArtworkResult = {
+      artwork: { ...work, gravity: gravityFromManifest(pictures, base) },
+      source: 'live',
+      status: 'found',
+    };
+    const row = { id: 0, seed: work.seed!, cover: 'horizon' as const, film: false };
+    const wrong = sample();
+    wrong.gravity.token_id = 1;
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(wrong)
+      .mockResolvedValueOnce(pictures)
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(sample());
+    const options = { view: 'film' as const, request };
+    expect(await resolveGravityRelease(held, [{ ...row, seed: '0x123' }], options)).toBe(held);
+    expect(await resolveGravityRelease(held, [{ ...row, id: 8 }], options)).toBe(held);
+    expect(request).not.toHaveBeenCalled();
+    expect(await resolveGravityRelease(held, [row], options)).toBe(held);
+    expect(await resolveGravityRelease(held, [row], options)).toBe(held);
+    expect(await resolveGravityRelease(held, null, options)).toBe(held);
+    expect(
+      (await resolveGravityRelease(held, null, options)).artwork?.gravity?.film?.durationSeconds,
+    ).toBe(59);
+    expect(request).toHaveBeenCalledTimes(4);
+  });
+  it('checks current availability in the viewing room while retaining the collection cache', async () => {
+    const response = JSON.stringify({ version: 1, algorithm: 'gravity-v1', works: [], ink: [] });
+    const fetcher = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => new Response(response));
+    try {
+      expect(await getGravityIndex()).toEqual([]);
+      expect(await getGravityIndex('work')).toEqual([]);
+      expect(fetcher).toHaveBeenCalledTimes(2);
+      for (const [index, seconds] of [60, 0].entries()) {
+        expect(fetcher.mock.calls[index]).toMatchObject([
+          'https://a1.cosmicsignature.com/images/new/cosmicsignature/gravity-index.json',
+          { next: { revalidate: seconds } },
+        ]);
+      }
+    } finally {
+      fetcher.mockRestore();
+    }
+  });
+
   it('checks each index row before accepting an edition', () => {
     const work = { id: 0, seed, cover: 'orbit', film: false };
     const doc = { version: 1, algorithm: 'gravity-v1', works: [work] };
