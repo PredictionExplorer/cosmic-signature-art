@@ -84,6 +84,36 @@ export const zhHK: Messages = {
   language: '語言',
   siteNavigation: '主導覽',
   skip: '跳至作品',
+  gravitySelected: '精選角度',
+  gravityMedium: '「重力」沿着移動的金色網格追蹤三個天體。',
+  previousPhoto: '上一張相片',
+  nextPhoto: '下一張相片',
+  gravityLabel: '重力',
+  gravitySyzygy: '雙重掩星',
+  gravityEclipse: '掩星',
+  gravitySlingshot: '重力彈弓',
+  gravityHorizon: '地平線',
+  gravityOrbit: '軌道',
+  gravityInscription: '刻痕',
+  gravityCamera: '鏡頭',
+  gravityStep: '記錄步數',
+  gravityElevation: '仰角',
+  gravityAzimuth: '方位角',
+  gravityRoll: '滾轉角',
+  gravityCoverage: '遮擋面積比例',
+  gravityDescription: '金色網格隨三個天體所在的平面轉動。網格的凹陷和圓盤的大小僅屬示意。',
+  gravityFreeze: '在掩星時暫停',
+  gravityPending: '影片仍在製作中。',
+  gravityMissing: '暫時未能顯示這個視角。',
+  gravityLoading: '正在載入重力…',
+  gravityAllViews: '鏡頭視角',
+  gravityFiles: '完整解像度',
+  gravityMaster: '影片母檔',
+  gravityBack: '返回作品集',
+  gravityIntro:
+    '貼近地平線時，一個暗色圓盤能同時遮擋兩顆星的一部分。從上方看，同樣的軌跡舒展開來，三筆成畫。',
+  gravityArtTitle: '同一條軌道，三種表現',
+  gravityGallery: '探索重力',
   ink: '墨',
   light: '光',
   film: '影片',
@@ -137,7 +167,7 @@ export const zhHK: Messages = {
     '這些軌跡將顏料帶入遵循 Navier–Stokes 方程的流體模擬。流動在暖色紙面上拉伸、摺疊並擴散墨色。',
   expressionTitle: '同一身份。多種呈現。',
   expressionCopy:
-    '光與墨，是同一件生成作品的不同渲染。影片展現過程，靜態影像保留最終痕跡。新的呈現方式可以加入其中，無須建立另一個代幣。',
+    '光、墨和重力沿着同一條記錄下來的軌道，呈現同一件作品的三種表達，對應同一枚代幣。',
   processNote: '這裏的影片是作品渲染的錄影，並非在此瀏覽器中執行的即時模擬。',
   auctionTitle: '下一段舞跡。',
   auctionKicker: 'Cosmic Signature 拍賣',
@@ -322,7 +352,7 @@ export const zhHK: Messages = {
   glossary: '詞彙表',
   glossarySignature:
     '一件 Signature 即一枚代幣：一個種子，一條記錄下來的軌道，以及它所有已發佈的渲染。',
-  glossaryExpression: '一種表達是對該軌道的一次創作性渲染。光與墨是其中的兩種，地位相同。',
+  glossaryExpression: '表達是對一條記錄下來的軌道所作的藝術渲染。這個系列有光、墨和重力三種表達。',
   glossaryUnderlay: '底層結構是繪於主結構之下的次級結構，以所述的不透明度呈現。',
   glossarySpectralClass: '光譜型沿恆星序列排列，從最藍的 O 到最紅的 M，由調色板的主波長讀出。',
   glossaryChaos:
@@ -342,10 +372,9 @@ export const zhHK: Messages = {
 
   // 自述
   shapeOfMotion: '運動的形狀。',
-  statementLine:
-    '每件作品都是一條記錄下來的三體軌道，被渲染兩次：作為光，作為墨。兩者是同一枚代幣。',
+  statementLine: '三個天體，一條軌道，以光、墨和重力呈現。三者屬於同一枚代幣。',
   statementSigned: 'Cosmic Signature · 2026 年 10 月',
-  statementCorrected: '2026 年 11 月更正：§ 3 與 § 6。',
+  statementCorrected: '2026 年 11 月更正：§ 3 與 § 6。 2027年1月，第2節加入「重力」。',
   homeLine: '三個天體，彼此牽引。',
   homeLineLight: '這是它們運動的一次長曝光。',
   homeLineInk: '這是它們的運動攪動的墨。',
@@ -361,7 +390,7 @@ export const zhHK: Messages = {
   statement1:
     '一件 Signature 即一枚代幣。它背後是一個種子、一條記錄下來的三體軌道，以及我們為這條軌道發佈的每一次渲染。沒有什麼是手繪的，也沒有什麼被畫過兩次。',
   statement2:
-    '每條軌道被渲染兩次：作為光，作為墨。在光中，三個天體在黑色之上留下發光的絲帶。在墨中，同一運動將墨汁帶入模擬流體，落在楮紙之上。它們是同一件作品的兩種表達，地位相同；誰也不是誰的原作。',
+    '在「光」中，三個天體在黑色背景上留下光帶。在「墨」中，天體運動帶動模擬流體，把墨汁送上楮紙。在「重力」中，鏡頭隨三個天體所在的平面轉動。掩星時重疊的三點逐漸分開，以金、藍、紅三色繪成圖案。',
   statement3:
     '我們選擇三體，因為三是重力不再給出可用公式的最小數目。兩個相互束縛的天體沿同一個橢圓反覆運行，其全貌事先可知。三個天體只能一步一步地計算。它們的路徑由初始條件決定，精確到最後一位小數；而初始條件的小數點後第十二位稍有改動，其後的一切就可能不同：每件作品的頁面都在「萬億分之一」中做這個嘗試。這正是我們希望每件作品都帶有的品質。',
   statement4:

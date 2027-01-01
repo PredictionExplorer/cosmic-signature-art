@@ -265,3 +265,15 @@ details + .verifyOrbit {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.gravitySummary {
+  font-size: var(--fs-control);
+  min-height: 44px;
+  padding-block: 12px;
+  cursor: pointer;
+}
+@media (min-width: 1050px) {
+  .editions:has(.gravitySummary) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 27px;
+  }
+}

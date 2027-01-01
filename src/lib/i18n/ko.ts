@@ -85,6 +85,37 @@ export const ko: Messages = {
   language: '언어',
   siteNavigation: '주 메뉴',
   skip: '작품으로 건너뛰기',
+  gravitySelected: '선정된 시점',
+  gravityMedium: '중력은 움직이는 금빛 격자 위에서 세 천체를 따라갑니다.',
+  previousPhoto: '이전 사진',
+  nextPhoto: '다음 사진',
+  gravityLabel: '중력',
+  gravitySyzygy: '이중 엄폐',
+  gravityEclipse: '엄폐',
+  gravitySlingshot: '중력 도움',
+  gravityHorizon: '지평선',
+  gravityOrbit: '궤도',
+  gravityInscription: '각인',
+  gravityCamera: '카메라',
+  gravityStep: '기록 단계',
+  gravityElevation: '고도각',
+  gravityAzimuth: '방위각',
+  gravityRoll: '회전각',
+  gravityCoverage: '가려진 면적의 비율',
+  gravityDescription:
+    '금빛 격자는 세 천체를 지나는 평면과 함께 회전합니다. 격자가 휘는 정도와 원반 크기는 시각적 표현입니다.',
+  gravityFreeze: '엄폐 순간에 일시 정지',
+  gravityPending: '영상을 준비하고 있습니다.',
+  gravityMissing: '이 시점을 표시할 수 없습니다.',
+  gravityLoading: '중력을 불러오고 있습니다...',
+  gravityAllViews: '카메라 시점',
+  gravityFiles: '원본 해상도',
+  gravityMaster: '영상 원본',
+  gravityBack: '컬렉션으로 돌아가기',
+  gravityIntro:
+    '지평선 가까이에서는 어두운 원반 하나가 두 별을 동시에 가릴 수 있습니다. 위에서 보면 같은 궤적이 세 획의 그림으로 펼쳐집니다.',
+  gravityArtTitle: '하나의 궤도, 세 가지 표현',
+  gravityGallery: '중력 둘러보기',
   ink: '먹',
   light: '빛',
   film: '영상',
@@ -140,7 +171,7 @@ export const ko: Messages = {
     '그 궤적이 나비에-스토크스 방정식을 따르는 유체 시뮬레이션에 안료를 전달합니다. 흐름은 따뜻한 색조의 종이 바탕 위에서 먹을 늘이고 접고 퍼뜨립니다.',
   expressionTitle: '하나의 정체성. 여러 표현.',
   expressionCopy:
-    '빛과 먹은 같은 생성 작품을 서로 다르게 렌더링한 표현입니다. 영상은 과정을 드러내고 정지 이미지는 마지막 흔적을 보존합니다. 다른 토큰을 만들지 않고도 새로운 표현이 이 계열에 합류할 수 있습니다.',
+    '빛, 먹, 중력은 같은 궤도 기록을 따라갑니다. 세 가지 표현은 한 작품과 하나의 토큰에 속합니다.',
   processNote:
     '표시되는 영상은 작품을 렌더링해 기록한 결과이며, 이 브라우저에서 실시간으로 실행되는 시뮬레이션이 아닙니다.',
   auctionTitle: '다음 움직임.',
@@ -333,7 +364,7 @@ export const ko: Messages = {
   glossarySignature:
     'Signature는 하나의 토큰입니다: 하나의 시드, 하나의 기록된 궤도, 그리고 공개된 그 궤도의 모든 렌더링.',
   glossaryExpression:
-    '표현은 그 궤도를 작가가 구성한 하나의 렌더링입니다. 빛과 먹은 그중 둘이며, 지위는 같습니다.',
+    '표현은 기록된 궤도를 예술로 옮긴 것입니다. 이 컬렉션에서는 빛, 먹, 중력으로 만납니다.',
   glossaryUnderlay: '밑그림 구조는 주 구조 아래에 명시된 불투명도로 그려진 보조 구조입니다.',
   glossarySpectralClass:
     '스펙트럼 등급은 가장 푸른 O에서 가장 붉은 M까지 항성 척도를 따르며, 팔레트의 주파장에서 읽어냅니다.',
@@ -358,9 +389,9 @@ export const ko: Messages = {
   // 작가 노트
   shapeOfMotion: '움직임의 형상.',
   statementLine:
-    '모든 작품은 기록된 하나의 삼체 궤도이며, 빛으로 그리고 먹으로, 두 번 렌더링됩니다. 둘은 같은 토큰입니다.',
+    '세 천체의 한 궤도를 빛, 먹, 중력으로 그립니다. 세 가지 모두 같은 토큰에 속합니다.',
   statementSigned: 'Cosmic Signature · 2026년 10월',
-  statementCorrected: '2026년 11월 정정: § 3과 § 6.',
+  statementCorrected: '2026년 11월 정정: § 3과 § 6. 2027년 1월에 제2절에 중력을 추가했습니다.',
   homeLine: '세 천체가 서로를 끌어당깁니다.',
   homeLineLight: '이것은 그 움직임의 장노출입니다.',
   homeLineInk: '이것은 그 움직임이 휘저은 먹입니다.',
@@ -376,7 +407,7 @@ export const ko: Messages = {
   statement1:
     'Signature는 하나의 토큰입니다. 그 뒤에는 하나의 시드, 세 천체의 기록된 궤도 하나, 그리고 그 궤도에 대해 우리가 공개한 모든 렌더링이 있습니다. 손으로 그린 것은 없고, 두 번 그린 것도 없습니다.',
   statement2:
-    '모든 궤도는 빛과 먹으로 두 번 렌더링됩니다. 빛에서는 세 천체가 검은 바탕 위에 빛나는 리본을 남깁니다. 먹에서는 같은 움직임이 시뮬레이션된 유체를 통해 먹을 닥종이 바탕 위로 옮깁니다. 둘은 한 작품의 두 표현이며 지위가 같습니다. 어느 쪽도 다른 쪽의 원본이 아닙니다.',
+    '빛에서는 세 천체가 검은 바탕에 빛의 띠를 남깁니다. 먹에서는 천체의 움직임이 시뮬레이션된 유체를 통해 먹을 닥종이 위로 옮깁니다. 중력에서는 카메라가 세 천체가 이루는 평면을 따라갑니다. 엄폐 순간에 겹친 세 점이 흩어지며 금빛과 파란색, 붉은색 선으로 그림을 그립니다.',
   statement3:
     '세 천체를 택한 것은, 사용할 수 있는 공식을 중력이 내주지 않는 가장 작은 수가 셋이기 때문입니다. 서로 묶인 두 천체는 하나의 타원을 되풀이하며, 그 전체를 미리 알 수 있습니다. 셋은 한 단계씩 계산해야만 합니다. 그 경로는 초기 조건에 의해 소수점 아래 마지막 자리까지 정해져 있지만, 초기 조건의 소수점 아래 열두째 자리만 바뀌어도 그 뒤가 달라질 수 있습니다. 모든 작품의 페이지가 ‘1조분의 1’에서 이를 시험해 봅니다. 바로 그 성질을 모든 작품에 담고자 했습니다.',
   statement4:

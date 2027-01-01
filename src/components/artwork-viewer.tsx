@@ -146,14 +146,16 @@ export function ArtworkViewer(props: ArtworkViewerProps) {
 }
 
 function mediaSignature(artwork: Artwork) {
-  return JSON.stringify(
+  return JSON.stringify([
+    artwork.gravity?.cover,
+    artwork.gravity?.film?.apexFrame,
     artwork.media.map((item) => [
       item.id,
       item.still,
       item.thumbnail,
       item.films.map((film) => film.src),
     ]),
-  );
+  ]);
 }
 
 /** The live record arrives after the plate; it changes the work only if its media differ. */
@@ -205,7 +207,11 @@ function ArtworkViewerSession({
     (candidate: Artwork) => {
       setLiveArtwork((current) => {
         const base = current ?? initial;
-        if (candidate.id !== base.id || mediaSignature(candidate) === mediaSignature(base))
+        if (
+          candidate.id !== base.id ||
+          (base.seed && candidate.seed !== base.seed) ||
+          mediaSignature(candidate) === mediaSignature(base)
+        )
           return current;
         return candidate;
       });
@@ -848,10 +854,24 @@ function ArtworkViewerSession({
         {other === 'light' ? t.light : t.ink}
       </button>
     ) : null;
+    const gravityWord = home ? (
+      <a className={styles.word} href="#gravity">
+        {t.gravityLabel}
+      </a>
+    ) : artwork.gravity && presentation !== 'auction' ? (
+      <Link
+        className={styles.word}
+        prefetch={false}
+        href={localizedPath(locale, `/art/${artwork.id}?expression=gravity`)}
+      >
+        {t.gravityLabel}
+      </Link>
+    ) : null;
     if (home && layer === 'light')
       return (
         <>
           {turnWord}
+          {gravityWord}
           <Link className={styles.word} href={localizedPath(locale, '/collection?order=spectrum')}>
             {t.throughSpectrum} →
           </Link>
@@ -910,6 +930,7 @@ function ArtworkViewerSession({
       <>
         {physicsWord}
         {turnWord}
+        {gravityWord}
         {filmWord}
         {beyondWord}
         {!home || (inlineFilm && !showAgain) ? (

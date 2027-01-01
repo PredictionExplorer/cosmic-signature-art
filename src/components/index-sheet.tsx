@@ -127,6 +127,8 @@ export function collectionHref(
     if (current.get(key)) next.set(key, current.get(key)!);
   // A search is a view of the number ordering; choosing an ordering leaves it, as the page does.
   if ('order' in changes && !('q' in changes)) next.delete('q');
+  // The scientific orderings and filters describe the measured pair.
+  if (next.get('expression') === 'gravity') next.delete('expression');
   for (const [key, value] of Object.entries(changes)) {
     if (value === null || value === '' || value === 'number' || value === 'both') next.delete(key);
     else next.set(key, value);
@@ -290,6 +292,7 @@ function SheetBody({
     [onCollection, search],
   );
   const hanging = readHanging(params);
+  const gravity = params.get('expression') === 'gravity';
   const expression = seenExpression(hanging, remembered, day);
   const cycles = useMemo(() => cyclesOf(works), [works]);
   const facets = useMemo(() => facetsOf(works), [works]);
@@ -351,7 +354,10 @@ function SheetBody({
   // A work opens on the hanging's expression when one hangs alone; otherwise the work page
   // follows the session's choice or the day's, as the sheet's wall does.
   const workHref = (id: number) =>
-    localizedPath(locale, `/art/${id}${hanging !== 'both' ? `?expression=${hanging}` : ''}`);
+    localizedPath(
+      locale,
+      `/art/${id}${gravity ? '?expression=gravity' : hanging !== 'both' ? `?expression=${hanging}` : ''}`,
+    );
   const date = (iso?: string) =>
     iso
       ? new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
@@ -394,7 +400,9 @@ function SheetBody({
               key={order}
               href={collectionHref(locale, params, { order })}
               aria-current={
-                onCollection && (params.get('order') ?? 'number') === order ? 'page' : undefined
+                onCollection && !gravity && (params.get('order') ?? 'number') === order
+                  ? 'page'
+                  : undefined
               }
               onClick={close}
             >
@@ -419,6 +427,14 @@ function SheetBody({
               </Link>
             );
           })}
+          <Link
+            href={localizedPath(locale, '/collection?expression=gravity')}
+            prefetch={false}
+            aria-current={gravity ? 'page' : undefined}
+            onClick={close}
+          >
+            {t.gravityLabel}
+          </Link>
         </nav>
         {unlocalized.startsWith('/auctions') ? null : (
           <nav aria-label={t.collectionViews} className={`${styles.orderings} ${styles.views}`}>

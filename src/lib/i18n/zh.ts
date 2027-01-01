@@ -84,6 +84,36 @@ export const zh: Messages = {
   language: '语言',
   siteNavigation: '主导航',
   skip: '跳至作品',
+  gravitySelected: '精选视角',
+  gravityMedium: '「引力」沿着移动的金色网格追踪三个天体。',
+  previousPhoto: '上一幅图像',
+  nextPhoto: '下一幅图像',
+  gravityLabel: '引力',
+  gravitySyzygy: '双重掩星',
+  gravityEclipse: '掩星',
+  gravitySlingshot: '引力弹弓',
+  gravityHorizon: '地平线',
+  gravityOrbit: '轨道',
+  gravityInscription: '刻痕',
+  gravityCamera: '镜头',
+  gravityStep: '记录步数',
+  gravityElevation: '仰角',
+  gravityAzimuth: '方位角',
+  gravityRoll: '滚转角',
+  gravityCoverage: '遮挡比例',
+  gravityDescription: '金色网格随三个天体所在的平面转动。网格的凹陷和圆盘的大小仅作示意。',
+  gravityFreeze: '在掩星时暂停',
+  gravityPending: '影片仍在制作中。',
+  gravityMissing: '这个视角暂时无法显示。',
+  gravityLoading: '正在加载引力…',
+  gravityAllViews: '镜头视角',
+  gravityFiles: '完整分辨率',
+  gravityMaster: '影片母版',
+  gravityBack: '返回作品集',
+  gravityIntro:
+    '贴近地平线时，一个暗色圆盘能同时遮住两颗星的一部分。从上方看，同样的轨迹舒展开来，三笔成画。',
+  gravityArtTitle: '同一条轨道，三种表现',
+  gravityGallery: '探索引力',
   ink: '墨',
   light: '光',
   film: '影片',
@@ -137,7 +167,7 @@ export const zh: Messages = {
     '这些轨迹将颜料带入遵循 Navier–Stokes 方程的流体模拟。流动在暖色纸面上拉伸、折叠并扩散墨色。',
   expressionTitle: '同一身份。多种呈现。',
   expressionCopy:
-    '光与墨，是同一件生成作品的不同渲染。影片展现过程，静态图像保留最终痕迹。新的呈现方式可以加入其中，无须创建另一个代币。',
+    '光、墨与引力沿着同一条记录下来的轨道，呈现同一件作品的三种表达，对应同一枚代币。',
   processNote: '这里的影片是作品渲染的录像，并非在此浏览器中运行的实时模拟。',
   auctionTitle: '下一段舞迹。',
   auctionKicker: 'Cosmic Signature 拍卖',
@@ -322,7 +352,7 @@ export const zh: Messages = {
   glossary: '词汇表',
   glossarySignature:
     '一件 Signature 即一枚代币：一个种子，一条记录下来的轨道，以及它所有已发布的渲染。',
-  glossaryExpression: '一种表达是对该轨道的一次创作性渲染。光与墨是其中的两种，地位相同。',
+  glossaryExpression: '表达是对一条记录下来的轨道的艺术渲染。这个系列有光、墨与引力三种表达。',
   glossaryUnderlay: '底层结构是绘于主结构之下的次级结构，以所述的不透明度呈现。',
   glossarySpectralClass: '光谱型沿恒星序列排列，从最蓝的 O 到最红的 M，由调色板的主波长读出。',
   glossaryChaos:
@@ -342,10 +372,9 @@ export const zh: Messages = {
 
   // 自述
   shapeOfMotion: '运动的形状。',
-  statementLine:
-    '每件作品都是一条记录下来的三体轨道，被渲染两次：作为光，作为墨。两者是同一枚代币。',
+  statementLine: '三个天体，一条轨道，以光、墨与引力呈现。三者属于同一枚代币。',
   statementSigned: 'Cosmic Signature · 2026 年 10 月',
-  statementCorrected: '2026 年 11 月更正：§ 3 与 § 6。',
+  statementCorrected: '2026 年 11 月更正：§ 3 与 § 6。 2027年1月，第2节新增「引力」。',
   homeLine: '三个天体，彼此牵引。',
   homeLineLight: '这是它们运动的一次长曝光。',
   homeLineInk: '这是它们的运动搅动的墨。',
@@ -361,7 +390,7 @@ export const zh: Messages = {
   statement1:
     '一件 Signature 即一枚代币。它背后是一个种子、一条记录下来的三体轨道，以及我们为这条轨道发布的每一次渲染。没有什么是手绘的，也没有什么被画过两次。',
   statement2:
-    '每条轨道被渲染两次：作为光，作为墨。在光中，三个天体在黑色之上留下发光的丝带。在墨中，同一运动将墨汁带入模拟流体，落在楮纸之上。它们是同一件作品的两种表达，地位相同；谁也不是谁的原作。',
+    '在「光」中，三个天体在黑色背景上留下光带。在「墨」中，天体运动带动模拟流体，把墨汁送上楮纸。在「引力」中，镜头跟随三个天体所在的平面转动。掩星时交叠的三点渐渐分开，以金、蓝、红三色绘成图案。',
   statement3:
     '我们选择三体，因为三是引力不再给出可用公式的最小数目。两个相互束缚的天体沿同一个椭圆反复运行，其全貌事先可知。三个天体只能一步一步地计算。它们的路径由初始条件决定，精确到最后一位小数；而初始条件的小数点后第十二位稍有改动，其后的一切就可能不同：每件作品的页面都在“万亿分之一”中做这个尝试。这正是我们希望每件作品都带有的品质。',
   statement4:

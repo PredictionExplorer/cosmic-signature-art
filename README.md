@@ -1,8 +1,10 @@
 # cosmic.art
 
-cosmic.art is the venue for the 72 Cosmic Signature works.
+cosmic.art is the venue for the growing Cosmic Signature collection.
 
-Each work is a recorded three-body orbit. Three bodies are set moving by a seed, simulated for two million steps, and rendered twice by the generator: as **Light**, trails on black, and as **Ink**, sumi on a paper sheet. The two are equal expressions of one work. The venue hangs them as plates and turns between them in the order each film made its marks. In the visitor's own browser it derives again, to the last bit, the orbit that made each work.
+Each work is a recorded three-body orbit. **Light** traces luminous ribbons on black. **Ink** carries sumi across a sheet of paper. **Gravity** follows the changing plane of the three bodies from six angles and along one continuous film. All three belong to the same token.
+
+The [Gravity gallery](https://cosmic.art/collection?expression=gravity) follows the live publisher. Choose an angle to compare that view across the collection, or change expressions while keeping the same set of works. [Signature 047](https://cosmic.art/art/47?expression=gravity) opens the camera room. The older paired sequence and its measured studies use the separate, dated [collection snapshot](src/lib/art/collection-index.json).
 
 This repository is the venue:
 
@@ -68,6 +70,10 @@ The venue computes new pictures from the works: the When and Wavelength lenses, 
   - `src/components/artwork-room.test.tsx`: the lenses and the score are never offered on a sale surface, by word, by key or in the key sheet;
   - `src/components/index-sheet.test.tsx`;
   - `tests/e2e/crossing.spec.ts` and `tests/e2e/wavelength-lens.spec.ts`: each lens carries its label.
+
+### The Gravity gallery
+
+The [publisher](https://github.com/PredictionExplorer/CS-Image-Generation/tree/main/gravity) exposes all six photographs on the render server. A [single index](src/lib/art/gravity-index.ts) supplies the wall. Each work page rechecks the view names, seed, number, dimensions, hashes and film clock in its own manifest. Every URL is built from a known origin and a fixed filename. The [room](src/components/gravity-viewer.tsx) can open the stills independently of the film and releases the video on a view change. A 6912 × 4468 print is available for each view. The [contract](src/lib/art/gravity.test.ts) and [viewer](src/components/gravity-viewer.test.tsx) tests cover identity, incomplete packages, visibility and playback.
 
 ### Light and Ink are equal
 

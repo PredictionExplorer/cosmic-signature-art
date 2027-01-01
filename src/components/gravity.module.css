@@ -1,0 +1,528 @@
+/* The screen, label and contact prints share the venue's night ground.
+   The photographic gate has no controls laid over its pixels. */
+.room,
+.wall,
+.feature {
+  --ground: var(--night);
+  --type: var(--night-type);
+  --muted: #b8b5ad;
+  color: var(--type);
+  background: var(--ground);
+  min-width: 0;
+}
+.gate {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3456/2234;
+  max-height: calc(100svh - var(--head) - 72px);
+  background: var(--night);
+  overflow: hidden;
+}
+.gate > video,
+.enlarge,
+.enlarge img,
+.closeImage img {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-height: calc(100svh - var(--head) - 72px);
+  aspect-ratio: 3456/2234;
+  object-fit: contain;
+}
+.enlarge {
+  cursor: zoom-in;
+  min-width: 0;
+}
+.enlarge:focus-visible {
+  outline-offset: -4px;
+}
+.caption,
+.transport,
+.between,
+.ways,
+.angles,
+.actions {
+  display: flex;
+  gap: 0 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.caption,
+.sheet,
+.transport,
+.wall {
+  padding-inline: var(--gutter);
+}
+.caption {
+  min-height: 72px;
+  padding-block: 6px;
+}
+.numeral,
+.display {
+  font-family: var(--font-latin);
+  font-size: var(--fs-plate);
+  font-weight: var(--weight-hairline);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+.caption p {
+  font-size: var(--fs-control);
+  line-height: 1.4;
+}
+.ways {
+  margin-inline-start: auto;
+  justify-content: flex-end;
+}
+.ways > a,
+.ways > button,
+.ways > span,
+.transport button,
+.transport a,
+.between a,
+.filters a,
+.focus div button,
+.feature a,
+.actions a,
+.actions span {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-control);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.34em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--t-blink) var(--ease-settle);
+}
+.ways :is([aria-current], a:hover, button:hover),
+.transport :is(button:hover, a:hover),
+.between a:hover,
+.filters :is(a:hover, [aria-current]),
+.focus button:hover,
+.feature a:hover,
+.actions :is([aria-current], a:hover) {
+  text-decoration-color: currentColor;
+}
+.reading,
+.angles i,
+.specs dd,
+.specs a span + span,
+.pending,
+.credit i,
+.eyebrow {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-folio);
+  font-style: normal;
+  color: var(--muted);
+}
+.angles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px clamp(9px, 1.2vw, 27px);
+  align-items: start;
+  padding-block: 27px;
+  border-top: 1px solid var(--rule);
+}
+.angles a {
+  min-width: 0;
+  color: var(--muted);
+}
+.angles a img,
+.works a img,
+.feature img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3456/2234;
+  object-fit: contain;
+}
+.angles a span {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-height: 44px;
+  font-size: var(--fs-control);
+  padding-block: 9px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid transparent;
+}
+.angles a[aria-current] {
+  color: var(--type);
+}
+.angles a[aria-current] span,
+.angles a:hover span {
+  border-color: currentColor;
+}
+.specs {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 36px min(6vw, 108px);
+  padding-block: 54px 72px;
+  border-top: 1px solid var(--rule);
+}
+.specs h2 {
+  line-height: 1.2;
+  margin: 0 0 18px;
+  font-size: var(--fs-subtitle);
+  font-weight: 300;
+}
+.specs p {
+  font-size: var(--fs-control);
+  max-width: var(--measure);
+  color: var(--muted);
+  line-height: 1.7;
+}
+.specs dl > div,
+.specs a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-control);
+  gap: 0 12px;
+  min-height: 44px;
+  padding-block: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.specs dd,
+.specs a span + span {
+  color: var(--type);
+  font-size: var(--fs-control);
+}
+.specs a:hover {
+  border-color: currentColor;
+}
+.between,
+.transport {
+  justify-content: space-between;
+  border-block: 1px solid var(--rule);
+  padding-block: 9px;
+}
+.transport {
+  border-top: 0;
+  justify-content: center;
+}
+.between a:first-child,
+.between a:last-child {
+  font-family: var(--font-mono);
+}
+.pending {
+  margin-bottom: 27px;
+}
+.focus {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  width: 100dvw;
+  height: 100dvh;
+  border: 0;
+  color: var(--night-type);
+  padding: 0;
+  background: var(--night);
+}
+.focus::backdrop {
+  background: var(--night);
+}
+.focus[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.closeImage {
+  min-height: 0;
+  min-width: 0;
+  cursor: zoom-out;
+  width: 100%;
+  height: 100%;
+}
+.closeImage img {
+  max-height: 100%;
+  height: 100%;
+}
+.focus > div {
+  display: flex;
+  gap: 0 18px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: var(--fs-control);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+:global(html:has(dialog[open])):has(.focus[open]) {
+  overflow: hidden;
+}
+@media (max-width: 1023px) {
+  .angles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .specs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .specs > :first-child {
+    grid-column: 1/-1;
+  }
+  .ways {
+    gap: 0 12px;
+  }
+}
+@media (max-width: 767px) {
+  .gate {
+    margin-top: 18px;
+  }
+  .caption {
+    padding-top: 18px;
+    gap: 6px 18px;
+  }
+  .ways {
+    width: 100%;
+    margin: 0;
+    justify-content: flex-start;
+  }
+  .angles {
+    padding-block: 18px;
+    row-gap: 9px;
+  }
+  .angles a span {
+    font-size: var(--fs-folio);
+    gap: 4px;
+    line-height: 1.35;
+  }
+  .angles i {
+    display: none;
+  }
+  .specs {
+    grid-template-columns: 100%;
+    gap: 27px;
+    padding-block: 36px;
+  }
+  .specs h2 {
+    margin-bottom: 9px;
+  }
+  .between {
+    gap: 9px;
+  }
+  .between a:nth-child(2) {
+    text-align: center;
+    max-width: 52%;
+  }
+  .transport {
+    gap: 0 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room *,
+  .feature *,
+  .wall * {
+    transition: none;
+  }
+}
+/* The first pair can be compared at a larger scale. The repeated horizon
+   or eclipse then reads across each row, independently of publication order. */
+.wall {
+  min-height: calc(100svh - var(--head));
+  padding-bottom: 90px;
+}
+.top,
+.line,
+.intro,
+.filters,
+.credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 18px;
+}
+.top {
+  font-size: var(--fs-control);
+  border-bottom: 1px solid var(--rule);
+}
+.top > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.top > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.actions {
+  justify-content: flex-end;
+}
+.intro {
+  align-items: flex-end;
+  gap: 18px;
+  padding-block: clamp(36px, 5vw, 90px);
+}
+.display {
+  font-family: var(--font-book);
+  font-size: clamp(48px, 7.4vw, 134px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.intro p {
+  color: var(--muted);
+  max-width: 26em;
+  font-size: var(--fs-reading);
+  line-height: 1.55;
+}
+.line {
+  border-block: 1px solid var(--rule);
+  margin-bottom: 36px;
+  min-height: 54px;
+}
+.filters {
+  justify-content: flex-start;
+  gap: 0 clamp(12px, 1.7vw, 36px);
+}
+.line .reading {
+  padding-block: 9px;
+}
+.works {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(27px, 4vw, 72px) clamp(12px, 2.6vw, 54px);
+  margin: 0;
+  padding: 0;
+}
+.works li {
+  grid-column: span 2;
+  min-width: 0;
+}
+.works li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.works a {
+  display: block;
+}
+.credit {
+  font-size: var(--fs-control);
+  padding-block: 9px;
+  gap: 6px 15px;
+  border-bottom: 1px solid var(--rule);
+}
+.credit i {
+  color: var(--type);
+  font-size: var(--fs-control);
+}
+.credit em {
+  flex: 1;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.credit span {
+  color: var(--muted);
+}
+.works a:is(:hover, :focus-visible) .credit {
+  border-color: var(--type);
+}
+.works a:is(:hover, :focus-visible) .credit em {
+  color: var(--type);
+}
+.empty {
+  padding-block: 72px;
+}
+@media (max-width: 940px) {
+  .works li {
+    grid-column: span 3;
+  }
+  .intro p {
+    max-width: var(--measure);
+  }
+}
+@media (max-width: 640px) {
+  .works {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .filters {
+    gap: 0 15px;
+  }
+  .top {
+    gap: 0 12px;
+  }
+  .actions {
+    gap: 0 9px;
+  }
+  .intro p {
+    font-size: var(--fs-control);
+  }
+  .line {
+    margin-bottom: 27px;
+  }
+}
+
+.feature {
+  scroll-margin-top: var(--head);
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.72fr);
+  gap: 36px var(--gutter);
+  padding: clamp(54px, 7.5vw, 136px) var(--gutter);
+  align-items: center;
+  min-height: calc(100svh - var(--head));
+}
+.featureCopy p {
+  color: var(--muted);
+  font-size: var(--fs-reading);
+  line-height: 1.65;
+  max-width: var(--measure);
+}
+.featureCopy .display {
+  margin-block: 27px;
+  font-size: clamp(48px, 5vw, 100px);
+}
+.featureCopy > div {
+  margin-top: 27px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 27px;
+}
+.feature .featureImage {
+  display: block;
+}
+@media (max-width: 880px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: unset;
+  }
+  .feature .featureImage {
+    grid-row: 1;
+  }
+}
+/* The small print stays visible until the large image has decoded. With
+   scripting disabled the server-rendered picture is visible immediately. */
+.enlarge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.contact,
+.finished {
+  grid-area: 1/1;
+}
+:global(html[data-room]) .finished:not([data-ready]) {
+  opacity: 0;
+}
+.finished[data-ready] {
+  transition: opacity var(--t-sheet) var(--ease-settle);
+}
+@media (prefers-reduced-motion: reduce) {
+  .finished[data-ready] {
+    transition: none;
+  }
+}
+.wall[data-medium='ink'] {
+  --ground: var(--paper);
+  --type: var(--paper-type);
+  --muted: #605e55;
+}
+
+.room {
+  scroll-margin-top: var(--head);
+}

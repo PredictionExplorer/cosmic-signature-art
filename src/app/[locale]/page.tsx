@@ -12,6 +12,7 @@ import { homeLine } from '@/lib/art/fate-line';
 import { metadata } from '@/lib/site';
 import { ArtworkViewer } from '@/components/artwork-viewer';
 import { ARTWORK_VIEWER_WORDS } from '@/components/artwork-viewer.words';
+import { HomeGravity } from '@/components/home-gravity';
 import { HomeCycle, HomeSpread, HomeStatement } from '@/components/home-screens';
 import { Overture } from '@/components/overture';
 
@@ -77,7 +78,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <HomeStatement locale={locale} t={t} firstLight={firstLight ? work.id : undefined} />
       {/* Screen 4: a spread of two plates across the seam, one in each expression. */}
       <HomeSpread locale={locale} t={t} day={expressionOfTheDay(now)} />
-      {/* Screen 5: the day's work's cycle as a row of real previews. */}
+      <HomeGravity t={t} locale={locale} />
+      {/* The day's work's cycle as a row of real previews. */}
       <HomeCycle locale={locale} t={t} dayWork={work.id} />
     </main>
   );

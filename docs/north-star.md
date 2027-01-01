@@ -34,6 +34,15 @@ That is kept by looking, not by assuming: "auditing the site… to make sure tha
 world-class and that we're following the best practices for everything everywhere" is part of
 the work, done again whenever there is a chance, and never once and for all.
 
+## Three expressions
+
+On 1 January 2027 the owner asked for three types of media for every NFT, Light, Ink and
+the newly developed Gravity. “We want the server to be generating three types of media now.”
+The gallery presents a work as soon as its files are verified. The six Gravity photographs
+share the work's recorded orbit. A film follows when production has finished. Verify the
+three choices, their original proportions, keyboard access and the full-resolution links on
+both narrow and wide screens.
+
 ## What is unique, and must be said well
 
 - **Born at the end of a cycle.** Nothing here is pre-generated. Each successful round of the
@@ -45,9 +54,10 @@ the work, done again whenever there is a chance, and never once and for all.
 - **Chaos makes each work irreproducible.** Start the same orbit one part in a trillion apart and,
   carried on past the recorded window, the two futures part: the gap doubles again and again until
   they share nothing. Only the exact seed gives the exact work.
-- **One work, two expressions of equal standing.** Light: luminous ribbons on black. Ink: the same
-  motion driving solid bodies through a two-dimensional Navier–Stokes fluid that carries sumi over
-  kozo.
+- **One work, three expressions.** Light traces ribbons on black. Ink follows the same
+  motion through a two-dimensional Navier–Stokes fluid that carries sumi over kozo. Gravity
+  follows the plane of the bodies with a gold mesh. The discs and the deformation of that
+  mesh are illustrations.
 - **A living collection.** It grows by chapters, one per cycle, and each chapter stays as it was
   hung.
 
@@ -76,7 +86,8 @@ These are the venue's standing rules. A change that breaks one is not done, howe
   derived views are labelled "Analysis, not the work" and never appear on sale surfaces.
 - **Motion comes from the art.** Every animation is the work's own physics, order or time; nothing
   decorative; no scroll-jacking.
-- **Light and Ink are equal.** Neither is the default in spirit; the day takes turns.
+- **Offer all published expressions.** Light and Ink retain their paired turn. Gravity has its
+  own camera views and film, with the same access to the recorded work.
 - **Everyone is invited.** Reduced-motion parity, 44 px targets, a 12 px type floor, eight
   languages with key parity, keyboard and screen-reader paths, no horizontal overflow at 320 px.
 - **Honesty sells.** Real scarcity, real deadlines and real activity only: never fake urgency,

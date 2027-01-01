@@ -8,6 +8,7 @@ import { messages } from '@/lib/i18n/messages';
 import { fill } from '@/lib/i18n/format';
 import { words } from '@/lib/i18n/words';
 import { metadata } from '@/lib/site';
+import { GravityWall } from '@/components/gravity-wall';
 import { getCollection } from '@/lib/art/server';
 import {
   cycles,
@@ -122,6 +123,18 @@ export default async function Collection({
   if (!isLocale(locale)) notFound();
   const t = messages(locale);
   const search = await searchParams;
+  // Keep the same live set of work numbers while comparing surfaces.
+  // The archival hanging retains its measured paired sequence.
+  const display = search.expression;
+  if (
+    display === 'gravity' ||
+    (search.layout === 'wall' && (display === 'ink' || display === 'light'))
+  )
+    return (
+      <CollectionRoom room={display === 'ink' ? 'paper' : 'night'}>
+        <GravityWall locale={locale} t={t} angle={search.angle} medium={display} />
+      </CollectionRoom>
+    );
   const rawOffset = Number(one(search.offset) ?? 0);
   const offset =
     Number.isSafeInteger(rawOffset) && rawOffset >= 0 && rawOffset <= 1_000_000 ? rawOffset : 0;
@@ -198,6 +211,13 @@ export default async function Collection({
           href: href(locale, { ...view, expression: expression === value ? 'both' : value }),
           current: expression === value,
         }));
+  if (order !== 'spectrum')
+    expressions.push({
+      label: t.gravityLabel,
+      action: t.gravityGallery,
+      current: false,
+      href: localizedPath(locale, '/collection?expression=gravity'),
+    });
   const activeChips = [
     ...(filter.cycle !== undefined
       ? [

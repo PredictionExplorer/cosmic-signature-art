@@ -1,0 +1,101 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { gravityViews, type GravitySet } from '@/lib/art/gravity';
+import { en } from '@/lib/i18n/en';
+import { words } from '@/lib/i18n/words';
+import { GRAVITY_WORDS } from './gravity-viewer.words';
+import { GravityViewer } from './gravity-viewer';
+
+vi.mock('./motion-provider', () => ({ useMotion: () => ({ paused: false, reducedMotion: true }) }));
+vi.mock('./sheets-store', () => ({ useOpenSheet: () => null }));
+vi.mock('./room-ground', () => ({ useRoom: vi.fn() }));
+
+const series: GravitySet = {
+  id: 0,
+  seed: '0x' + 'a'.repeat(64),
+  cover: 'orbit',
+  hashes: {},
+  photos: gravityViews.map((name, step) => ({
+    name,
+    step,
+    roll: 2,
+    elevation: 7,
+    yaw: 13,
+    coverage: name === 'syzygy' ? [0.3, 0.7] : [],
+    card: '/' + name + '-card.webp',
+    preview: '/' + name + '-preview.webp',
+    full: '/' + name + '.webp',
+    print: '/' + name + '.png',
+    wall: '/' + name + '-wall.png',
+  })),
+};
+const props = {
+  t: words(en, GRAVITY_WORDS),
+  locale: 'en',
+  ink: true,
+  next: 1,
+  initial: 'cover',
+} as const;
+const video = {
+  url: '/35.mp4',
+  mobile: '/12.mp4',
+  master: '/master.mp4',
+  apexFrame: 158,
+  sameView: true,
+  durationSeconds: 59,
+};
+
+beforeEach(() => {
+  window.history.replaceState(null, '', '/art/0?expression=gravity');
+  vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  window.history.replaceState(null, '', '/');
+});
+
+describe('the Gravity room', () => {
+  it('keeps high-resolution files, camera notes and the share URL together', () => {
+    const { container } = render(<GravityViewer series={series} {...props} />);
+    const rail = within(screen.getByRole('navigation', { name: en.gravityAllViews }));
+    expect(rail.getAllByRole('link')).toHaveLength(6);
+    expect(rail.getByRole('link', { name: en.gravityOrbit })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByText(en.gravityPending)).toBeVisible();
+    expect(container.querySelector('video')).toBeNull();
+    fireEvent.click(rail.getByRole('link', { name: en.gravitySyzygy }));
+    expect(location.search).toBe('?expression=gravity&angle=syzygy');
+    expect(screen.getByText('30% · 70%')).toBeVisible();
+    expect(screen.getByRole('link', { name: /6912 × 4468/ })).toHaveAttribute(
+      'href',
+      '/syzygy-wall.png',
+    );
+    fireEvent.keyDown(document, { key: 'ArrowRight' });
+    expect(rail.getByRole('link', { name: en.gravityEclipse })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    expect(screen.getByRole('link', { name: /Next work/ })).toHaveAttribute(
+      'href',
+      '/art/1?expression=gravity&angle=eclipse',
+    );
+  });
+  it('waits for an explicit movie request and releases the decoder on leaving', () => {
+    const { container } = render(<GravityViewer series={{ ...series, film: video }} {...props} />);
+    expect(container.querySelector('video')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Film/ }));
+    const file = container.querySelector('video')!;
+    expect(file.autoplay).toBe(false);
+    expect(file.preload).toBe('none');
+    fireEvent.click(screen.getByRole('button', { name: en.gravityFreeze }));
+    expect(Math.floor(60 * file.currentTime)).toBe(158);
+    fireEvent.click(screen.getByRole('button', { name: /Still/ }));
+    expect(file.getAttribute('src')).toBeNull();
+    expect(location.search).toBe('?expression=gravity&angle=syzygy');
+    expect(container.querySelector('video')).toBeNull();
+  });
+});
