@@ -132,12 +132,12 @@ export default async function ArtworkPage({
   const query = await searchParams;
   const requestedExpression = artworkViewParams(query).get('expression') ?? undefined;
   if (requestedExpression === 'gravity') {
-    const [cached, wall] = await Promise.all([getArtwork(tokenId), getGravityIndex()]);
+    const [cached, wall] = await Promise.all([getArtwork(tokenId), getGravityIndex('work')]);
     if (cached.status === 'not-found') notFound();
-    const record = await resolveGravityRelease(cached, wall);
+    const initial = isGravityView(query.angle) ? query.angle : 'cover';
+    const record = await resolveGravityRelease(cached, wall, { view: initial });
     const work = record.artwork;
     if (work?.gravity) {
-      const initial = isGravityView(query.angle) ? query.angle : 'cover';
       const index = wall?.findIndex((row) => row.id === work.id && row.seed === work.seed) ?? -1;
       return (
         <main id="main" className="work-page" data-opening-expression="gravity">
