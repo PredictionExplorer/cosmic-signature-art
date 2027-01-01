@@ -88,7 +88,7 @@ test('a pending movie preserves six camera views and their full-resolution files
   const rail = room.getByRole('navigation', { name: en.gravityAllViews });
   await expect(room.getByText(en.gravityPending)).toBeVisible();
   await expect(room.locator('video')).toHaveCount(0);
-  await expect(room.getByRole('button', { name: /^Film/ })).toHaveCount(0);
+  await expect(room.getByRole('link', { name: /^Film/ })).toHaveCount(0);
   await expect(rail.getByRole('link')).toHaveCount(6);
   await rail.getByRole('link', { name: en.gravitySyzygy }).click();
   await expect(page).toHaveURL(/angle=syzygy/);
@@ -118,8 +118,14 @@ test('choosing a film respects reduced motion and keeps all camera links', async
   await page.goto('/gravity.html?angle=syzygy');
   const room = page.locator('[data-expression="gravity"]');
   await expect(room.locator('video')).toHaveCount(0);
-  await room.getByRole('button', { name: /^Film/ }).click();
+  const launch = room.getByRole('link', { name: /^Film/ });
+  await expect(launch).toHaveAttribute('href', '/art/0?expression=gravity&angle=film');
+  await launch.click();
   await expect(page).toHaveURL(/angle=film/);
+  await expect(room.getByRole('link', { name: /Still/ })).toHaveAttribute(
+    'href',
+    '/art/0?expression=gravity&angle=syzygy',
+  );
   await expect(room.locator('video')).toHaveJSProperty('autoplay', false);
   await expect(room.locator('video')).toHaveJSProperty('paused', true);
   await expect(

@@ -1,7 +1,10 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { gravityViews, type GravitySet } from '@/lib/art/gravity';
 import { en } from '@/lib/i18n/en';
+import { catalogs } from '@/lib/i18n/messages';
+import { locales, localizedPath } from '@/lib/i18n/routing';
 import { words } from '@/lib/i18n/words';
 import { GRAVITY_WORDS } from './gravity-viewer.words';
 import { GravityViewer } from './gravity-viewer';
@@ -58,6 +61,35 @@ afterEach(() => {
 });
 
 describe('the Gravity room', () => {
+  it.each(locales)(
+    'provides film and still links in the server HTML before hydration (%s)',
+    (locale) => {
+      const t = words(catalogs[locale], GRAVITY_WORDS);
+      const address = localizedPath(locale, '/art/0');
+      const markup = (initial: 'syzygy' | 'film', data: GravitySet) =>
+        new DOMParser().parseFromString(
+          renderToString(
+            <GravityViewer {...props} series={data} locale={locale} t={t} initial={initial} />,
+          ),
+          'text/html',
+        );
+      const ready = { ...series, film: video };
+      const label = (doc: Document, angle: string) =>
+        Array.from(doc.querySelectorAll('a'))
+          .filter((a) => a.getAttribute('href') === address + '?expression=gravity&angle=' + angle)
+          .map((a) => a.textContent)
+          .join(' ');
+      const still = markup('syzygy', ready);
+      expect(label(still, 'film')).toContain(t.film);
+      expect(still.querySelector('video')).toBeNull();
+      const movie = markup('film', ready);
+      expect(movie.querySelector('video')?.getAttribute('preload')).toBe('none');
+      expect(movie.querySelector('video')?.hasAttribute('controls')).toBe(true);
+      expect(label(movie, 'syzygy')).toContain(t.still);
+      expect(label(markup('syzygy', series), 'film')).toBe('');
+    },
+  );
+
   it('keeps high-resolution files, camera notes and the share URL together', () => {
     const { container } = render(<GravityViewer series={series} {...props} />);
     const rail = within(screen.getByRole('navigation', { name: en.gravityAllViews }));
@@ -167,7 +199,20 @@ describe('the Gravity room', () => {
   it('waits for an explicit movie request and releases the decoder on leaving', () => {
     const { container } = render(<GravityViewer series={{ ...series, film: video }} {...props} />);
     expect(container.querySelector('video')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /Film/ }));
+    const launch = screen.getByRole('link', { name: /^Film/ });
+    let intercepted: boolean | undefined;
+    document.addEventListener(
+      'click',
+      (event) => {
+        intercepted = event.defaultPrevented;
+        event.preventDefault();
+      },
+      { once: true },
+    );
+    fireEvent.click(launch, { metaKey: true });
+    expect(intercepted).toBe(false);
+    expect(container.querySelector('video')).toBeNull();
+    fireEvent.click(launch);
     const file = container.querySelector('video')!;
     expect(file.autoplay).toBe(false);
     expect(file.preload).toBe('none');
@@ -179,7 +224,7 @@ describe('the Gravity room', () => {
     file.currentTime = 8;
     fireEvent.loadedMetadata(file);
     expect(file.currentTime).toBe(8);
-    fireEvent.click(screen.getByRole('button', { name: /Still/ }));
+    fireEvent.click(screen.getByRole('link', { name: /Still/ }));
     expect(file.getAttribute('src')).toBeNull();
     expect(location.search).toBe('?expression=gravity&angle=syzygy');
     expect(container.querySelector('video')).toBeNull();

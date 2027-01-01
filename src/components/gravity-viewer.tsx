@@ -58,13 +58,15 @@ function Projection({
   series,
   t,
   poster,
+  stillHref,
   onPhoto,
   play,
 }: {
   series: GravitySet;
   t: GravityWords;
   poster: GravityPhoto;
-  onPhoto: () => void;
+  stillHref: string;
+  onPhoto: (e: MouseEvent<HTMLAnchorElement>) => void;
   play: boolean;
 }) {
   const film = series.film!;
@@ -176,9 +178,9 @@ function Projection({
         )}
       </div>
       <div className={styles.transport}>
-        <button type="button" onClick={onPhoto}>
+        <a href={stillHref} onClick={onPhoto}>
           ← {t.still}
-        </button>
+        </a>
         <span className={styles.reading}>{film.durationSeconds} s · 60 fps</span>
         {!failed && (
           <button type="button" onClick={freeze}>
@@ -269,10 +271,13 @@ export function GravityViewer({ series, t, locale, initial, previous, next, ink 
     url.searchParams.set('angle', next);
     window.history.replaceState(null, '', url.pathname + url.search + url.hash);
   }, []);
-  function selectPhoto(e: MouseEvent<HTMLAnchorElement>, p: GravityPhoto) {
-    if (e.button !== 0 || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  // The server sends a working address even before the player is interactive.
+  // After hydration only an ordinary activation switches the view in place.
+  function selectView(e: MouseEvent<HTMLAnchorElement>, view: GravityView) {
+    if (e.defaultPrevented || e.button !== 0 || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey)
+      return;
     e.preventDefault();
-    choose(p.name);
+    choose(view);
     // At the file notes the picture can be mostly above the viewport.
     // Bring it back without stealing keyboard focus from the chosen view.
     const node = presentation.current;
@@ -353,7 +358,8 @@ export function GravityViewer({ series, t, locale, initial, previous, next, ink 
           series={series}
           t={t}
           poster={photo}
-          onPhoto={() => choose('syzygy')}
+          stillHref={link(locale, series.id, 'syzygy')}
+          onPhoto={(e) => selectView(e, 'syzygy')}
           play={play}
         />
       ) : (
@@ -412,9 +418,9 @@ export function GravityViewer({ series, t, locale, initial, previous, next, ink 
           ) : null}
           <span aria-current="page">{t.gravityLabel}</span>
           {!moving && series.film ? (
-            <button type="button" onClick={() => choose('film')}>
+            <a href={link(locale, series.id, 'film')} onClick={(e) => selectView(e, 'film')}>
               {t.film} ▷
-            </button>
+            </a>
           ) : null}
           {!moving ? (
             <button type="button" onClick={open}>
@@ -429,7 +435,7 @@ export function GravityViewer({ series, t, locale, initial, previous, next, ink 
             <a
               key={p.name}
               href={link(locale, series.id, p.name)}
-              onClick={(e) => selectPhoto(e, p)}
+              onClick={(e) => selectView(e, p.name)}
               aria-current={!moving && photo.name === p.name ? 'true' : undefined}
             >
               <PreviewImage src={p.card} width={864} height={559} loading="lazy" decoding="async" />
