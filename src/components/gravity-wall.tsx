@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { hangGravityWall } from '@/lib/art/gravity-hanging';
 import { getGravityIndex } from '@/lib/art/server';
 import { gravityViews, isGravityName, type GravityWork, type GravityName } from '@/lib/art/gravity';
 import { seedPackageUrl } from '@/lib/art/constants';
@@ -104,8 +105,8 @@ export async function GravityWall({
       </div>
       {works?.length ? (
         <ul className={styles.works} id="works">
-          {[...works].reverse().map((row, index) => {
-            const view = selected ?? row.cover;
+          {hangGravityWall(works, selected ?? undefined).map((row, index) => {
+            const view = row.view;
             const name = gravity ? t[GRAVITY_LABELS[view]] : t[medium];
             const photo = card(row, view);
             const prefix = medium === 'ink' ? 'ember_' : '';

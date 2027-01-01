@@ -1,7 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent,
+} from 'react';
 import type { GravityPhoto, GravitySet, GravityView } from '@/lib/art/gravity';
 import { gravityPhoto } from '@/lib/art/gravity';
 import { ART_MEDIA_ORIGINS } from '@/lib/art/constants';
@@ -38,6 +45,9 @@ function alternate(file: string, attempt: number) {
     : file;
 }
 
+const noSubscription = () => () => {};
+const desktopSnapshot = () => false;
+
 function exposureTime(frame: number) {
   return (frame + 0.5) / 60;
 }
@@ -61,9 +71,16 @@ function Projection({
   const { paused, reducedMotion } = useMotion();
   const sheet = useOpenSheet();
   const [attempt, setAttempt] = useState(0);
-  const [small, setSmall] = useState(
-    () => play && typeof window !== 'undefined' && window.matchMedia?.('(max-width:640px)').matches,
+  // A direct film link arrives with playback paused and no media preloaded.
+  // Match the server during hydration, then take one viewport reading for this
+  // viewing. Rotating a phone mid-film must never replace the playing source.
+  const [narrow] = useState(
+    () =>
+      typeof window !== 'undefined' && Boolean(window.matchMedia?.('(max-width:640px)').matches),
   );
+  const mobile = useSyncExternalStore(noSubscription, () => narrow, desktopSnapshot);
+  const [fallback, setFallback] = useState(false);
+  const small = mobile || fallback;
   const player = useRef<HTMLVideoElement | null>(null);
   const [position, setPosition] = useState<number>();
   const failed = attempt >= ART_MEDIA_ORIGINS.length;
@@ -138,7 +155,7 @@ function Projection({
             onError={(e) => {
               setPosition(e.currentTarget.currentTime);
               if (!small) {
-                setSmall(true);
+                setFallback(true);
                 setAttempt(0);
               } else setAttempt((i) => i + 1);
             }}

@@ -53,6 +53,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   window.history.replaceState(null, '', '/');
 });
 
@@ -83,6 +84,21 @@ describe('the Gravity room', () => {
       'href',
       '/art/1?expression=gravity&angle=eclipse',
     );
+  });
+  it('opens a direct link on a phone with a light, paused stream and a full-size file link', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    const { container, rerender } = render(
+      <GravityViewer series={{ ...series, film: video }} {...props} initial="film" />,
+    );
+    const movie = container.querySelector('video')!;
+    expect(movie).toHaveAttribute('src', video.mobile);
+    expect(movie.preload).toBe('none');
+    expect(movie.autoplay).toBe(false);
+    expect(screen.getByRole('link', { name: /3456/ })).toHaveAttribute('href', video.url);
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    rerender(<GravityViewer series={{ ...series, film: video }} {...props} initial="film" />);
+    expect(container.querySelector('video')).toBe(movie);
+    expect(movie).toHaveAttribute('src', video.mobile);
   });
   it('waits for an explicit movie request and releases the decoder on leaving', () => {
     const { container } = render(<GravityViewer series={{ ...series, film: video }} {...props} />);

@@ -855,13 +855,14 @@ function ArtworkViewerSession({
       </button>
     ) : null;
     const gravityWord = home ? (
-      <a className={styles.word} href="#gravity">
+      <a className={styles.word} href="#gravity" data-gravity-word>
         {t.gravityLabel}
       </a>
     ) : artwork.gravity && presentation !== 'auction' ? (
       <Link
         className={styles.word}
         prefetch={false}
+        data-gravity-word
         href={localizedPath(locale, `/art/${artwork.id}?expression=gravity`)}
       >
         {t.gravityLabel}
@@ -930,8 +931,8 @@ function ArtworkViewerSession({
       <>
         {physicsWord}
         {turnWord}
-        {gravityWord}
         {filmWord}
+        {gravityWord}
         {beyondWord}
         {!home || (inlineFilm && !showAgain) ? (
           <ArtworkOptions

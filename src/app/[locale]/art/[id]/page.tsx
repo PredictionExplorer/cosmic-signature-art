@@ -24,7 +24,7 @@ import { artworkSharingImage } from '@/lib/art/sharing';
 import { GravityViewer } from '@/components/gravity-viewer';
 import { GRAVITY_WORDS } from '@/components/gravity-viewer.words';
 import { isGravityView } from '@/lib/art/gravity';
-import { getGravityIndex } from '@/lib/art/server';
+import { getGravityIndex, resolveGravityRelease } from '@/lib/art/server';
 import { ArtworkViewer } from '@/components/artwork-viewer';
 import { ARTWORK_VIEWER_WORDS } from '@/components/artwork-viewer.words';
 import type { Neighbour, Neighbours } from '@/components/artwork-neighbours';
@@ -132,8 +132,9 @@ export default async function ArtworkPage({
   const query = await searchParams;
   const requestedExpression = artworkViewParams(query).get('expression') ?? undefined;
   if (requestedExpression === 'gravity') {
-    const [record, wall] = await Promise.all([getArtwork(tokenId), getGravityIndex()]);
-    if (record.status === 'not-found') notFound();
+    const [cached, wall] = await Promise.all([getArtwork(tokenId), getGravityIndex()]);
+    if (cached.status === 'not-found') notFound();
+    const record = await resolveGravityRelease(cached, wall);
     const work = record.artwork;
     if (work?.gravity) {
       const initial = isGravityView(query.angle) ? query.angle : 'cover';

@@ -1,4 +1,8 @@
-import { it, expect, describe } from 'vitest';
+import { it, expect, describe, vi } from 'vitest';
+import { parseTokenRecord } from './validation';
+import { resolveGravityRelease } from './gravity-index';
+import { seedPackageUrl } from './constants';
+import type { ArtworkResult } from './types';
 import {
   gravityFromManifest,
   gravityIndex,
@@ -101,6 +105,41 @@ describe('Gravity media', () => {
     const duplicate = sample();
     duplicate.assets.push(duplicate.assets[1]);
     expect(gravityFromManifest(duplicate, base)).toBeUndefined();
+  });
+  it('catches up to a newly published still or film without trusting an index for file paths', async () => {
+    const work = parseTokenRecord({ TokenId: 0, Seed: seed })!;
+    const held: ArtworkResult = { artwork: work, source: 'live', status: 'found' };
+    const published = { id: 0, seed: work.seed!, cover: 'horizon' as const, film: false };
+    const still = sample();
+    still.assets.pop();
+    const request = vi.fn().mockResolvedValueOnce(still).mockResolvedValueOnce(sample());
+    const fresh = await resolveGravityRelease(held, [published], request);
+    expect(request).toHaveBeenCalledWith(
+      seedPackageUrl(work.seed!, 'metadata/assets.json?gravity=v1-stills'),
+      300,
+    );
+    expect(fresh.artwork?.gravity?.photos).toHaveLength(6);
+    expect(held.artwork?.gravity).toBeUndefined();
+    expect(await resolveGravityRelease(fresh, [published], request)).toBe(fresh);
+    const withFilm = await resolveGravityRelease(fresh, [{ ...published, film: true }], request);
+    expect(request).toHaveBeenLastCalledWith(
+      seedPackageUrl(work.seed!, 'metadata/assets.json?gravity=v1-film'),
+      300,
+    );
+    expect(withFilm.artwork?.gravity?.film?.apexFrame).toBe(158);
+    expect(await resolveGravityRelease(withFilm, [published], request)).toBe(withFilm);
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+  it('keeps the known record on an identity conflict or a failed read', async () => {
+    const work = parseTokenRecord({ TokenId: 0, Seed: seed })!;
+    const held: ArtworkResult = { artwork: work, source: 'live', status: 'found' };
+    const entry = { id: 0, seed: work.seed!, cover: 'horizon' as const, film: true };
+    const read = vi.fn().mockRejectedValueOnce(new Error()).mockResolvedValueOnce(sample());
+    expect(await resolveGravityRelease(held, [{ ...entry, id: 9 }], read)).toBe(held);
+    expect(await resolveGravityRelease(held, [{ ...entry, seed: '0x123' }], read)).toBe(held);
+    expect(read).not.toHaveBeenCalled();
+    expect(await resolveGravityRelease(held, [entry], read)).toBe(held);
+    expect(await resolveGravityRelease(held, [{ ...entry, cover: 'orbit' }], read)).toBe(held);
   });
   it('checks each index row before accepting an edition', () => {
     const work = { id: 0, seed, cover: 'orbit', film: false };

@@ -74,6 +74,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 3px;
   }
+  /* On narrow pages WebKit can hang a whole CJK bracket outside a 16px gutter. */
+  .paragraph:is(:lang(ja), :lang(zh), :lang(ko)) {
+    hanging-punctuation: none;
+  }
   .byline {
     margin-top: 54px;
   }

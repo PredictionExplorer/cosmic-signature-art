@@ -1,5 +1,5 @@
 import 'server-only';
-export { getGravityIndex } from './gravity-index';
+export { getGravityIndex, resolveGravityRelease } from './gravity-index';
 import { cache } from 'react';
 import { createArtRepository } from './adapter';
 import { createArtworkHistoryRepository } from './history';
