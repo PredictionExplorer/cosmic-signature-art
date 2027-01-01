@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
-  testMatch: 'auction-live.spec.ts',
+  testMatch: ['auction-live.spec.ts', 'gravity.spec.ts'],
   timeout: 45_000,
   expect: { timeout: 10_000 },
   // A test.only left in by mistake would have CI run that one test and pass: it fails there.

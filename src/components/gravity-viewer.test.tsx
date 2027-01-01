@@ -136,6 +136,34 @@ describe('the Gravity room', () => {
     expect(container.querySelector('video')).toBe(movie);
     expect(movie).toHaveAttribute('src', video.mobile);
   });
+  it('retains a cold eclipse seek across failed sources, then accepts a new one', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const mobile = 'https://a1.cosmicsignature.com/videos/web/gravity_mobile.mp4';
+    const { container } = render(
+      <GravityViewer
+        {...props}
+        series={{ ...series, film: { ...video, mobile } }}
+        initial="film"
+      />,
+    );
+    const freeze = screen.getByRole('button', { name: en.gravityFreeze });
+    fireEvent.click(freeze);
+    const original = container.querySelector('video')!;
+    fireEvent.error(original);
+    const fallback = container.querySelector('video')!;
+    expect(fallback).toHaveAttribute('src', mobile);
+    expect(fallback.preload).toBe('metadata');
+    fireEvent.error(fallback);
+    const mirror = container.querySelector('video')!;
+    expect(mirror.src).toBe(mobile.replace('a1.', 'a2.'));
+    expect(mirror.autoplay).toBe(false);
+    fireEvent.loadedMetadata(mirror);
+    expect(mirror.currentTime).toBeCloseTo(158.5 / 60);
+    Object.defineProperty(mirror, 'readyState', { value: 3 });
+    mirror.currentTime = 14;
+    fireEvent.click(freeze);
+    expect(mirror.currentTime).toBeCloseTo(158.5 / 60);
+  });
   it('waits for an explicit movie request and releases the decoder on leaving', () => {
     const { container } = render(<GravityViewer series={{ ...series, film: video }} {...props} />);
     expect(container.querySelector('video')).toBeNull();
@@ -144,7 +172,13 @@ describe('the Gravity room', () => {
     expect(file.autoplay).toBe(false);
     expect(file.preload).toBe('none');
     fireEvent.click(screen.getByRole('button', { name: en.gravityFreeze }));
+    expect(file.preload).toBe('metadata');
+    expect(file.currentTime).toBe(0);
+    fireEvent.loadedMetadata(file);
     expect(Math.floor(60 * file.currentTime)).toBe(158);
+    file.currentTime = 8;
+    fireEvent.loadedMetadata(file);
+    expect(file.currentTime).toBe(8);
     fireEvent.click(screen.getByRole('button', { name: /Still/ }));
     expect(file.getAttribute('src')).toBeNull();
     expect(location.search).toBe('?expression=gravity&angle=syzygy');
