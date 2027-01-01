@@ -117,7 +117,7 @@ export async function GravityWall({
                 <Link
                   prefetch={false}
                   href={localizedPath(locale, `/art/${row.id}?expression=${destination}`)}
-                  aria-label={workNumber(row.id) + ' · ' + name}
+                  aria-labelledby={'gravity-caption-' + row.id}
                 >
                   <PreviewImage
                     src={gravity ? photo('card') : still('preview')}
@@ -143,7 +143,7 @@ export async function GravityWall({
                     loading={index < 2 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
-                  <div className={styles.credit}>
+                  <div className={styles.credit} id={'gravity-caption-' + row.id}>
                     <i>{workFolio(row.id)}</i>
                     <em>{name}</em>
                     <span aria-hidden>↗</span>
