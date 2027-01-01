@@ -296,6 +296,37 @@ export function GravityViewer({ series, t, locale, initial, previous, next, ink 
   const failed = origin >= ART_MEDIA_ORIGINS.length;
   const full = alternate(photo.full, origin);
   const preview = alternate(photo.preview, origin);
+  // WebKit can finish a cached image before React attaches, with no second
+  // load event. Observe first, then check its current state. An old camera
+  // or failed mirror can no longer reveal itself after the viewer has moved.
+  const watchPrint = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (!img) return;
+      let active = true;
+      const lost = () => {
+        if (!active) return;
+        active = false;
+        setOrigin((current) => (current === origin ? current + 1 : current));
+      };
+      const reveal = () => {
+        if (active && img.isConnected && img.complete && img.naturalWidth) setDecoded(preview);
+      };
+      const loaded = () => {
+        if (typeof img.decode === 'function') void img.decode().then(reveal, reveal);
+        else reveal();
+      };
+      img.addEventListener('load', loaded);
+      img.addEventListener('error', lost);
+      if (img.complete && img.naturalWidth) loaded();
+      else if (img.complete && img.currentSrc) queueMicrotask(lost);
+      return () => {
+        active = false;
+        img.removeEventListener('load', loaded);
+        img.removeEventListener('error', lost);
+      };
+    },
+    [origin, preview],
+  );
   return (
     <section
       ref={presentation}
@@ -337,14 +368,7 @@ export function GravityViewer({ series, t, locale, initial, previous, next, ink 
                 key={preview}
                 className={styles.finished}
                 data-ready={decoded === preview ? 'true' : undefined}
-                onLoad={(event) => {
-                  const img = event.currentTarget;
-                  const reveal = () => {
-                    if (img.isConnected && img.complete && img.naturalWidth) setDecoded(preview);
-                  };
-                  if (typeof img.decode === 'function') void img.decode().then(reveal, reveal);
-                  else reveal();
-                }}
+                ref={watchPrint}
                 src={preview}
                 srcSet={preview + ' 1728w, ' + full + ' 3456w'}
                 sizes="(max-aspect-ratio: 3/2) 100vw, 150svh"
@@ -352,7 +376,6 @@ export function GravityViewer({ series, t, locale, initial, previous, next, ink 
                 height={2234}
                 fetchPriority="high"
                 alt={alt}
-                onError={() => setOrigin((n) => n + 1)}
               />
             </button>
           )}

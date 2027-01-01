@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { gravityViews, type GravitySet } from '@/lib/art/gravity';
 import { en } from '@/lib/i18n/en';
@@ -83,6 +83,42 @@ describe('the Gravity room', () => {
     expect(screen.getByRole('link', { name: /Next work/ })).toHaveAttribute(
       'href',
       '/art/1?expression=gravity&angle=eclipse',
+    );
+  });
+  it('shows a full photograph that finished loading before hydration, with no later load event', async () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
+    vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(1728);
+    const { container } = render(<GravityViewer series={series} {...props} />);
+    await waitFor(() =>
+      expect(container.querySelector('img[srcset]')).toHaveAttribute('data-ready', 'true'),
+    );
+    expect(container.querySelector('img[srcset]')).toHaveAttribute('src', '/orbit-preview.webp');
+  });
+  it('uses the next mirror when the original failed before hydration', async () => {
+    const primary = 'https://a1.cosmicsignature.com';
+    const photos = series.photos.map((p) => ({
+      ...p,
+      preview: primary + p.preview,
+      full: primary + p.full,
+    }));
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
+    vi.spyOn(HTMLImageElement.prototype, 'currentSrc', 'get').mockImplementation(function (
+      this: HTMLImageElement,
+    ) {
+      return this.src;
+    });
+    vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockImplementation(function (
+      this: HTMLImageElement,
+    ) {
+      return this.src.startsWith(primary) ? 0 : 1728;
+    });
+    const { container } = render(<GravityViewer series={{ ...series, photos }} {...props} />);
+    await waitFor(() =>
+      expect(container.querySelector('img[srcset]')).toHaveAttribute('data-ready', 'true'),
+    );
+    expect(container.querySelector('img[srcset]')).toHaveAttribute(
+      'src',
+      'https://a2.cosmicsignature.com/orbit-preview.webp',
     );
   });
   it('opens a direct link on a phone with a light, paused stream and a full-size file link', () => {
